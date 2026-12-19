@@ -2,3 +2,9 @@
 .pgdata/
 __pycache__/
 .gstack/
+
+# local secrets, logs and caches (never commit)
+governance/users.json
+reports/*.log
+.pytest_cache/
+.next*/
