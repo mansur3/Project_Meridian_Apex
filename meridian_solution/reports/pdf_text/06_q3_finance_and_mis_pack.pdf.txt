@@ -1,0 +1,25 @@
+Apex Meridian Financial Group — Confidential | FIN-QBR-2026Q3 vFinal with Minutes
+Quarterly Business Review (Q3 2026) — BFSI Supply Chain
+Scorecard
+Financial Variance Scorecard, Leakage Breakdown, and Steering Committee Action Log
+Document No. FIN-QBR-2026Q3 Version Final with Minutes
+Owner Office of the CFO Effective / Dated 15 Oct 2026
+Classification Confidential — Steering Committee Distribution Executive Leadership, FDE Team
+1. Q3 2026 Executive Scorecard
+KPI / Financial Line Q1 2026 Q2 2026 Q3 2026 Target / Policy FDE Audit Diagnosis
+SCF Net Interest Margin (NIM) 3.15% 2.98% 2.63% 3.00% -35 bps from uncollected overdue disputes
+Reported vs. True SCF DSO 39d / 44d 40d / 53d 38d / 62d 38 days payment_date trap hides 24-day DSO gap
+Invoice & Payment Fraud Write-Offs$1.1M $2.3M $4.8M <$0.8M Double-pledged PDFs + 98/2 rule blindness
+Merchant Acquiring Organic Growth+3.2% +1.1% -1.4% +3.5% POS hardware transit lag eats 30d clock
+ATM Excess Cash Buffer (%) 24% 31% 38% <12% Flat 30d MA + 40% manual padding
+CIT & Weekend Stockout OPEX Index100 105 111 95 $290/truck/day hauling idle cash
+2. Steering Committee Minutes & FDE Action Plan
+Resolution 1 (Reject RFC-042 Single-LLM Scoring): Adopt FDE's four-layer Verify-Then-Fund architecture. Keep
+quantitative risk scoring inside in-VPC LightGBM models (SR 26-2 in-scope) and restrict Vision-LLMs/agents to bounded
+PDF parsing and HITL exception assembly.
+Resolution 2 (Deploy Cryptographic Collateral Gate): Mandate SHA-256 invoice fingerprinting prior to SCF wire
+release to eliminate duplicate PDF financing.
+Resolution 3 (Re-Anchor POS Clock & ATM Forecasting): Trigger the 30-day merchant activation clock from 3PL
+Proof-of-Delivery scan, and replace flat ATM averages with the 85th-percentile salary/weekend GBDT forecaster +
+18-ATM K-Means route clusters.
+Fictional FDE training artifact created for Project Meridian. Cross-verify all claims against raw warehouse extracts.

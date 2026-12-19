@@ -1,0 +1,26 @@
+Apex Meridian Financial Group — Confidential | AMF-FDE-EXP-02 vExport 24 Oct 2026
+Inbox Export: Commercial Trade, Merchant Ops & Cash Control
+Mailbox
+Raw Operational Escalations & Audit Trail Messages (August – October 2026)
+Document No. AMF-FDE-EXP-02 Version Export 24 Oct 2026
+Owner Priya Nair, Engagement Strategist Effective / Dated 24 Oct 2026
+Classification Confidential — FDE Investigation Artifact Distribution Project Meridian FDE Team
+Escalation Log (Chronological)
+From: Ananya Rao (SCF Ops) | Date: 14 Aug 2026 | Subject: Duplicate Collateral Alert — VEND-0209 / INV-000481921
+We discovered Apex Meridian and a rival factor both advanced $92,400 against identical authentic PDF invoice
+INV-000481921. Both PDFs passed visual letterhead and tax-ID checks because there is no cross-lender or internal hash
+registry.
+From: Isthmus Trade Logistics (HUB-L01) | Date: 28 Aug 2026 | Subject: POS Hardware Kit Customs Backlog
+420 EMV/POS Hardware Kits shipped via Second Class air freight have been held 6+ days in Panama and Manila
+customs clearance. Merchant activation SLA breaches are spiking.
+From: Vault Dispatch Control (HUB-N01) | Date: 02 Sep 2026 | Subject: Salary-Week Stockouts vs. Monday Cash
+Returns
+Even with the +40% safety buffer over the 30-day average, 14 transit-hub ATMs ran dry on Sunday 30 Aug (salary
+window), while suburban clusters returned $1.4M in unspent currency on Monday morning.
+From: BI Reporting Team | Date: 15 Sep 2026 | Subject: RE: Q3 Executive SCF Dashboard Query
+Confirmed our dashboard SQL calculates On-Time Settlement Rate as COUNT(CASE WHEN payment_date IS NOT
+NULL THEN 1 END) / COUNT(*), yielding 92.1%.
+From: FinOps Cloud Governance | Date: 08 Oct 2026 | Subject: RFC-042 Token Cost Projection
+At 10M daily scoring calls (~1,400 input tokens/row with RAG SOPs), external frontier LLM inference will cost
+$12,400–$38,500/month vs. $42/month for an in-VPC LightGBM CPU container.
+Fictional FDE training artifact created for Project Meridian. Cross-verify all claims against raw warehouse extracts.

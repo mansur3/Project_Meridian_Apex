@@ -1,0 +1,46 @@
+{
+  "pack_id": "MOCK-2026-1",
+  "synthetic": true,
+  "seed": 2026,
+  "generated_at": "2026-12-19T15:15:10+00:00",
+  "feeds": {
+    "DEP-01": "cash_receipts.csv",
+    "DEP-02": "fraud_recoveries.csv",
+    "DEP-03": "merchant_activations.csv",
+    "DEP-04": "atm_balances.csv",
+    "ATM-EXECUTION": "atm_executions.csv",
+    "ATM-ROUTE-ACTUAL": "atm_route_actuals.csv",
+    "ATM-STOCKOUT": "atm_stockouts.csv"
+  },
+  "files": {
+    "cash_receipts.csv": {
+      "rows": 1200,
+      "sha256": "34e94e848a0b4851948a387368df224082ca3ab6bf18d00a25d2d5f4a1d3bea1"
+    },
+    "fraud_recoveries.csv": {
+      "rows": 212,
+      "sha256": "0a89cbf65a9c1dca06a49f856924c30885beceec67d94b557d469fa04f6b41b8"
+    },
+    "merchant_activations.csv": {
+      "rows": 2132,
+      "sha256": "37789f83542975aa606da8e197109222fc7393042979922a84e82901d0e9c6ff"
+    },
+    "atm_balances.csv": {
+      "rows": 588,
+      "sha256": "95d8ff5fe6b4289359e904119e52d33529429bdedb28d431fdc46d358ed94cb4"
+    },
+    "atm_executions.csv": {
+      "rows": 106,
+      "sha256": "cad4f377419c9ef73c79003ee35fbc3bcb5824d87387e3e6cc859e98a7039f3f"
+    },
+    "atm_route_actuals.csv": {
+      "rows": 7,
+      "sha256": "af31ee49790c0c3b4500a0cc961704f6ca951bd9568b17d2bd340cf95bc7846c"
+    },
+    "atm_stockouts.csv": {
+      "rows": 7,
+      "sha256": "5aa87126a930921c06391be4c8ae685d1591e9962b02879f17657c521df8e1dc"
+    }
+  },
+  "warning": "SYNTHETIC. Invented distributions for exercising code. Not Apex Meridian data and not evidence about its behaviour."
+}

@@ -1,0 +1,4098 @@
+{
+  "counts": {
+    "ar_invoices": 15000,
+    "erp_orders": 15000,
+    "card_events": 20000,
+    "atm_logs": 21600
+  },
+  "scf": {
+    "naive_dashboard_paid_pct": 100.0,
+    "paid_status_pct": 65.44666666666667,
+    "unpaid_with_payment_date": 5183,
+    "invoices": 15000,
+    "gate": {
+      "BLOCK_DUPLICATE_COLLATERAL": 223,
+      "BLOCK_CANCELLED": 195,
+      "ELIGIBLE": 14582
+    },
+    "duplicate_exposure": [
+      [
+        "EUR",
+        40,
+        352286.74,
+        352286.74
+      ],
+      [
+        "GBP",
+        15,
+        144331.06,
+        144331.06
+      ],
+      [
+        "INR",
+        31,
+        290003.53,
+        290003.53
+      ],
+      [
+        "USD",
+        137,
+        1383513.21,
+        1383513.21
+      ]
+    ],
+    "dups_on_different_order_item": 223,
+    "dso_days_simple": 43.7,
+    "dso_days_amount_weighted": 43.7,
+    "paid_after_due_pct": 72.3
+  },
+  "scf_overdue": {
+    "n_train": 9104,
+    "n_test": 3903,
+    "base_overdue_rate": 0.24391493722777352,
+    "roc_auc": 0.6323089808610668,
+    "pr_auc": 0.34083640475374516
+  },
+  "scf_late": {
+    "n_train": 10207,
+    "n_test": 4375,
+    "base_late_rate": 0.5056,
+    "roc_auc": 0.7517149971700614,
+    "pr_auc": 0.7506077241773552,
+    "tier_mix": {
+      "LOW": 1659,
+      "HIGH": 1615,
+      "MEDIUM": 1101
+    },
+    "policy_overrides": 0,
+    "expedited_invoices_in_test": 1624,
+    "high_tier_with_reasons": 1615,
+    "late_rate_by_shipping_mode": {
+      "First Class": {
+        "late_rate": 0.8143,
+        "n": 2359
+      },
+      "Same Day": {
+        "late_rate": 0.3686,
+        "n": 719
+      },
+      "Second Class": {
+        "late_rate": 0.8123,
+        "n": 2994
+      },
+      "Standard Class": {
+        "late_rate": 0.3175,
+        "n": 8510
+      }
+    }
+  },
+  "fraud": {
+    "calibration": {
+      "method": "isotonic, fitted on the validation window, checked on the test window",
+      "brier_raw": 0.00047089689821464036,
+      "brier_calibrated": 0.0005226466817300359,
+      "bins": [
+        {
+          "score_from": 0,
+          "score_to": 0.1,
+          "n": 4858,
+          "frauds": 1,
+          "observed_rate": 0.0002058460271716756,
+          "calibrated_probability": 0.0,
+          "raw_score_mean": 2.048428151867376e-05
+        },
+        {
+          "score_from": 0.1,
+          "score_to": 0.3,
+          "n": 1,
+          "frauds": 0,
+          "observed_rate": 0.0,
+          "calibrated_probability": 0.11295591601954715,
+          "raw_score_mean": 0.2500766122003474
+        },
+        {
+          "score_from": 0.3,
+          "score_to": 0.5,
+          "n": 1,
+          "frauds": 0,
+          "observed_rate": 0.0,
+          "calibrated_probability": 0.2711941736622666,
+          "raw_score_mean": 0.3998052114126889
+        },
+        {
+          "score_from": 0.7,
+          "score_to": 0.9,
+          "n": 5,
+          "frauds": 5,
+          "observed_rate": 1.0,
+          "calibrated_probability": 0.6949431978557075,
+          "raw_score_mean": 0.8040821856085894
+        },
+        {
+          "score_from": 0.9,
+          "score_to": 1.0,
+          "n": 135,
+          "frauds": 134,
+          "observed_rate": 0.9925925925925926,
+          "calibrated_probability": 0.9835390946502057,
+          "raw_score_mean": 0.9989235488441733
+        }
+      ]
+    },
+    "test_rows": 5000,
+    "test_frauds": 140,
+    "prevalence": 0.028,
+    "naive_accuracy_predict_all_legit": 0.972,
+    "pr_auc": 0.9993772902904994,
+    "roc_auc": 0.9999823633156966,
+    "threshold": 0.1432,
+    "flagged": 142,
+    "precision": 0.9788732394366197,
+    "recall": 0.9928571428571429,
+    "prevented_loss": 66650.01999999999,
+    "review_cost": 2556.0,
+    "net_benefit_gross_of_recovery": 64094.01999999999,
+    "reason_code_deterministic": true,
+    "reason_code_rows": 420,
+    "reason_code_mix": {
+      "F01": 142,
+      "F02": 134,
+      "F05": 37,
+      "F03": 31,
+      "F06": 28,
+      "F08": 26,
+      "F04": 22
+    },
+    "top_features": {
+      "amt_ratio": 0.9179967923002831,
+      "transaction_amount": 0.001847165818790808,
+      "num_declined_30d": 0.0001935878293652271,
+      "dow": 0.00017277562077846475,
+      "hour": 2.852736969463088e-05
+    },
+    "actions": {
+      "ALLOW": 4858,
+      "BLOCK": 135,
+      "REVIEW": 7
+    }
+  },
+  "atm": {
+    "legacy": {
+      "stockout_rate": 0.04017857142857143,
+      "weekend_stockout_rate": 0.134375,
+      "salary_stockout_rate": 0.140625,
+      "excess_cash_pct": 0.3069192346098901,
+      "avg_position": 78219.45688708333,
+      "capital_cost_per_atm_day": 3.6175015648388236
+    },
+    "model": {
+      "stockout_rate": 0.12172619047619047,
+      "weekend_stockout_rate": 0.13020833333333334,
+      "salary_stockout_rate": 0.14166666666666666,
+      "excess_cash_pct": 0.10408208051583039,
+      "avg_position": 60359.76673105755,
+      "capital_cost_per_atm_day": 0.9466585083425396
+    },
+    "frontier": [
+      {
+        "service_level": 0.8,
+        "stockout_rate": 0.1738095238095238,
+        "weekend_stockout_rate": 0.175,
+        "salary_stockout_rate": 0.19791666666666666,
+        "excess_cash_pct": 0.09004209435642109,
+        "avg_position": 59253.89962930389,
+        "capital_cost_per_atm_day": 0.8039561292532128
+      },
+      {
+        "service_level": 0.85,
+        "stockout_rate": 0.12172619047619047,
+        "weekend_stockout_rate": 0.13020833333333334,
+        "salary_stockout_rate": 0.14166666666666666,
+        "excess_cash_pct": 0.10408208051583039,
+        "avg_position": 60359.76673105755,
+        "capital_cost_per_atm_day": 0.9466585083425396
+      },
+      {
+        "service_level": 0.9,
+        "stockout_rate": 0.07351190476190476,
+        "weekend_stockout_rate": 0.08645833333333333,
+        "salary_stockout_rate": 0.09479166666666666,
+        "excess_cash_pct": 0.1216665472155948,
+        "avg_position": 61711.40228288444,
+        "capital_cost_per_atm_day": 1.131374597746608
+      },
+      {
+        "service_level": 0.95,
+        "stockout_rate": 0.03154761904761905,
+        "weekend_stockout_rate": 0.042708333333333334,
+        "salary_stockout_rate": 0.046875,
+        "excess_cash_pct": 0.14655066342425618,
+        "avg_position": 63634.48377212059,
+        "capital_cost_per_atm_day": 1.405238821206955
+      },
+      {
+        "service_level": 0.98,
+        "stockout_rate": 0.009523809523809525,
+        "weekend_stockout_rate": 0.015625,
+        "salary_stockout_rate": 0.013541666666666667,
+        "excess_cash_pct": 0.18536621894847247,
+        "avg_position": 66721.87200255619,
+        "capital_cost_per_atm_day": 1.8636683900966526
+      }
+    ],
+    "conformal_shift": 0.0,
+    "test_window": [
+      "2025-08-31",
+      "2025-09-27"
+    ],
+    "n_atms": 120,
+    "cit_clusters": {
+      "k": 7,
+      "sizes": [
+        27,
+        19,
+        18,
+        17,
+        16,
+        13,
+        10
+      ]
+    }
+  },
+  "cit": {
+    "policy_mode": "MODEL",
+    "priority_counts": {
+      "ROUTINE": 120
+    },
+    "cash_source_counts": {
+      "ESTIMATE": 120
+    },
+    "plan_date": "2025-09-28",
+    "is_weekend": 1,
+    "is_salary_window": 1,
+    "calendar_agreement": {
+      "weekend": 1.0,
+      "salary_window": 1.0
+    },
+    "depot": [
+      22.54570675,
+      88.35643325000001
+    ],
+    "atms_planned": 120,
+    "routes": [
+      {
+        "cluster": 0,
+        "stops": 18,
+        "km": 85.34346944187365,
+        "cash": 1480672.7214449905,
+        "hours": 7.344782314729121,
+        "truck_cost": 311.2119827802266,
+        "path": [
+          {
+            "atm_id": "ATM-0099",
+            "lat": 22.48474,
+            "lon": 88.44081,
+            "load": 116557.32142027155
+          },
+          {
+            "atm_id": "ATM-0010",
+            "lat": 22.45117,
+            "lon": 88.44592,
+            "load": 51728.6302216801
+          },
+          {
+            "atm_id": "ATM-0115",
+            "lat": 22.43579,
+            "lon": 88.4495,
+            "load": 76200.80572705912
+          },
+          {
+            "atm_id": "ATM-0077",
+            "lat": 22.41117,
+            "lon": 88.44093,
+            "load": 116713.5313923589
+          },
+          {
+            "atm_id": "ATM-0073",
+            "lat": 22.39861,
+            "lon": 88.45163,
+            "load": 43143.651655933594
+          },
+          {
+            "atm_id": "ATM-0047",
+            "lat": 22.40531,
+            "lon": 88.46233,
+            "load": 76007.94992214857
+          },
+          {
+            "atm_id": "ATM-0066",
+            "lat": 22.39963,
+            "lon": 88.4728,
+            "load": 105991.96684426084
+          },
+          {
+            "atm_id": "ATM-0087",
+            "lat": 22.431,
+            "lon": 88.47213,
+            "load": 37661.748879710314
+          },
+          {
+            "atm_id": "ATM-0051",
+            "lat": 22.423,
+            "lon": 88.53443,
+            "load": 101397.5300206988
+          },
+          {
+            "atm_id": "ATM-0093",
+            "lat": 22.43717,
+            "lon": 88.53289,
+            "load": 107502.35529998588
+          },
+          {
+            "atm_id": "ATM-0048",
+            "lat": 22.46344,
+            "lon": 88.5386,
+            "load": 108369.85485481199
+          },
+          {
+            "atm_id": "ATM-0111",
+            "lat": 22.46747,
+            "lon": 88.53868,
+            "load": 67641.68904520968
+          },
+          {
+            "atm_id": "ATM-0076",
+            "lat": 22.47172,
+            "lon": 88.50084,
+            "load": 51337.70047062863
+          },
+          {
+            "atm_id": "ATM-0095",
+            "lat": 22.46795,
+            "lon": 88.48659,
+            "load": 72587.97966485356
+          },
+          {
+            "atm_id": "ATM-0043",
+            "lat": 22.46325,
+            "lon": 88.47296,
+            "load": 70317.12850116601
+          },
+          {
+            "atm_id": "ATM-0044",
+            "lat": 22.47281,
+            "lon": 88.47299,
+            "load": 76612.0439161634
+          },
+          {
+            "atm_id": "ATM-0109",
+            "lat": 22.48495,
+            "lon": 88.48256,
+            "load": 82841.51552446066
+          },
+          {
+            "atm_id": "ATM-0038",
+            "lat": 22.51576,
+            "lon": 88.48691,
+            "load": 118059.31808358876
+          }
+        ]
+      },
+      {
+        "cluster": 1,
+        "stops": 17,
+        "km": 116.72923848784873,
+        "cash": 1249806.411910646,
+        "hours": 8.140974616261625,
+        "truck_cost": 319.01286545937324,
+        "path": [
+          {
+            "atm_id": "ATM-0040",
+            "lat": 22.65714,
+            "lon": 88.3638,
+            "load": 94474.80754325636
+          },
+          {
+            "atm_id": "ATM-0114",
+            "lat": 22.68307,
+            "lon": 88.37247,
+            "load": 66362.28750284176
+          },
+          {
+            "atm_id": "ATM-0055",
+            "lat": 22.74448,
+            "lon": 88.39445,
+            "load": 64248.350451951796
+          },
+          {
+            "atm_id": "ATM-0033",
+            "lat": 22.73441,
+            "lon": 88.4107,
+            "load": 54437.35313351289
+          },
+          {
+            "atm_id": "ATM-0101",
+            "lat": 22.75,
+            "lon": 88.45067,
+            "load": 82305.44531540146
+          },
+          {
+            "atm_id": "ATM-0075",
+            "lat": 22.7382,
+            "lon": 88.50914,
+            "load": 45590.808823932966
+          },
+          {
+            "atm_id": "ATM-0062",
+            "lat": 22.70305,
+            "lon": 88.53601,
+            "load": 42936.64784102673
+          },
+          {
+            "atm_id": "ATM-0088",
+            "lat": 22.67552,
+            "lon": 88.50444,
+            "load": 59978.18673915046
+          },
+          {
+            "atm_id": "ATM-0065",
+            "lat": 22.6711,
+            "lon": 88.5,
+            "load": 94364.47336333891
+          },
+          {
+            "atm_id": "ATM-0096",
+            "lat": 22.68803,
+            "lon": 88.49307,
+            "load": 106603.7273674536
+          },
+          {
+            "atm_id": "ATM-0046",
+            "lat": 22.68068,
+            "lon": 88.47009,
+            "load": 47326.48510842881
+          },
+          {
+            "atm_id": "ATM-0011",
+            "lat": 22.61172,
+            "lon": 88.51905,
+            "load": 74928.86992174236
+          },
+          {
+            "atm_id": "ATM-0072",
+            "lat": 22.66068,
+            "lon": 88.45758,
+            "load": 46599.149173876045
+          },
+          {
+            "atm_id": "ATM-0030",
+            "lat": 22.66768,
+            "lon": 88.45204,
+            "load": 84413.72441041104
+          },
+          {
+            "atm_id": "ATM-0074",
+            "lat": 22.64983,
+            "lon": 88.42706,
+            "load": 99206.92137911996
+          },
+          {
+            "atm_id": "ATM-0107",
+            "lat": 22.64953,
+            "lon": 88.41507,
+            "load": 88312.3442131065
+          },
+          {
+            "atm_id": "ATM-0071",
+            "lat": 22.66766,
+            "lon": 88.39073,
+            "load": 97716.82962209433
+          }
+        ]
+      },
+      {
+        "cluster": 2,
+        "stops": 18,
+        "km": 85.02881249794208,
+        "cash": 1314316.9296197474,
+        "hours": 7.334293749931403,
+        "truck_cost": 311.1337753002635,
+        "path": [
+          {
+            "atm_id": "ATM-0042",
+            "lat": 22.4989,
+            "lon": 88.27626,
+            "load": 88707.88126052672
+          },
+          {
+            "atm_id": "ATM-0019",
+            "lat": 22.50278,
+            "lon": 88.26928,
+            "load": 43130.72512441323
+          },
+          {
+            "atm_id": "ATM-0053",
+            "lat": 22.51099,
+            "lon": 88.26018,
+            "load": 68941.5848039389
+          },
+          {
+            "atm_id": "ATM-0014",
+            "lat": 22.4684,
+            "lon": 88.21545,
+            "load": 66950.98774037982
+          },
+          {
+            "atm_id": "ATM-0036",
+            "lat": 22.47956,
+            "lon": 88.18892,
+            "load": 82110.33330656757
+          },
+          {
+            "atm_id": "ATM-0112",
+            "lat": 22.41508,
+            "lon": 88.19117,
+            "load": 38807.31417071324
+          },
+          {
+            "atm_id": "ATM-0008",
+            "lat": 22.43372,
+            "lon": 88.23545,
+            "load": 41830.72867119241
+          },
+          {
+            "atm_id": "ATM-0113",
+            "lat": 22.40394,
+            "lon": 88.24545,
+            "load": 79098.35864499773
+          },
+          {
+            "atm_id": "ATM-0084",
+            "lat": 22.40109,
+            "lon": 88.2462,
+            "load": 41362.06371985458
+          },
+          {
+            "atm_id": "ATM-0100",
+            "lat": 22.41651,
+            "lon": 88.26386,
+            "load": 57127.014924099334
+          },
+          {
+            "atm_id": "ATM-0056",
+            "lat": 22.39712,
+            "lon": 88.26928,
+            "load": 51815.801260129105
+          },
+          {
+            "atm_id": "ATM-0054",
+            "lat": 22.39925,
+            "lon": 88.27351,
+            "load": 103641.91504870984
+          },
+          {
+            "atm_id": "ATM-0016",
+            "lat": 22.39137,
+            "lon": 88.28175,
+            "load": 115129.45893980308
+          },
+          {
+            "atm_id": "ATM-0050",
+            "lat": 22.40378,
+            "lon": 88.28294,
+            "load": 77552.39572705912
+          },
+          {
+            "atm_id": "ATM-0080",
+            "lat": 22.42229,
+            "lon": 88.28553,
+            "load": 80369.27525138327
+          },
+          {
+            "atm_id": "ATM-0059",
+            "lat": 22.42319,
+            "lon": 88.27711,
+            "load": 91211.54638345022
+          },
+          {
+            "atm_id": "ATM-0027",
+            "lat": 22.45767,
+            "lon": 88.27216,
+            "load": 103344.5017768446
+          },
+          {
+            "atm_id": "ATM-0104",
+            "lat": 22.49156,
+            "lon": 88.28907,
+            "load": 83185.04286568474
+          }
+        ]
+      },
+      {
+        "cluster": 3,
+        "stops": 18,
+        "km": 74.95111070342203,
+        "cash": 1420245.97475569,
+        "hours": 6.998370356780734,
+        "truck_cost": 308.6289786435584,
+        "path": [
+          {
+            "atm_id": "ATM-0037",
+            "lat": 22.52792,
+            "lon": 88.30449,
+            "load": 59539.45018589041
+          },
+          {
+            "atm_id": "ATM-0110",
+            "lat": 22.53398,
+            "lon": 88.29922,
+            "load": 96483.97313909495
+          },
+          {
+            "atm_id": "ATM-0083",
+            "lat": 22.5302,
+            "lon": 88.28433,
+            "load": 74865.284875797
+          },
+          {
+            "atm_id": "ATM-0119",
+            "lat": 22.55037,
+            "lon": 88.23769,
+            "load": 90466.45041298114
+          },
+          {
+            "atm_id": "ATM-0086",
+            "lat": 22.57374,
+            "lon": 88.25089,
+            "load": 59142.71869839035
+          },
+          {
+            "atm_id": "ATM-0094",
+            "lat": 22.59363,
+            "lon": 88.24087,
+            "load": 109766.79142027155
+          },
+          {
+            "atm_id": "ATM-0057",
+            "lat": 22.57826,
+            "lon": 88.21208,
+            "load": 111204.78533623031
+          },
+          {
+            "atm_id": "ATM-0045",
+            "lat": 22.58115,
+            "lon": 88.19746,
+            "load": 101289.74337234852
+          },
+          {
+            "atm_id": "ATM-0060",
+            "lat": 22.60423,
+            "lon": 88.18214,
+            "load": 61483.05207160674
+          },
+          {
+            "atm_id": "ATM-0064",
+            "lat": 22.60922,
+            "lon": 88.196,
+            "load": 75886.15231531792
+          },
+          {
+            "atm_id": "ATM-0032",
+            "lat": 22.61791,
+            "lon": 88.21156,
+            "load": 60501.40827152426
+          },
+          {
+            "atm_id": "ATM-0102",
+            "lat": 22.6297,
+            "lon": 88.2366,
+            "load": 101437.9911483011
+          },
+          {
+            "atm_id": "ATM-0117",
+            "lat": 22.62252,
+            "lon": 88.24505,
+            "load": 113939.57685242256
+          },
+          {
+            "atm_id": "ATM-0081",
+            "lat": 22.60823,
+            "lon": 88.27896,
+            "load": 51811.95453741634
+          },
+          {
+            "atm_id": "ATM-0118",
+            "lat": 22.61813,
+            "lon": 88.30228,
+            "load": 93640.31053187417
+          },
+          {
+            "atm_id": "ATM-0116",
+            "lat": 22.60525,
+            "lon": 88.30391,
+            "load": 56296.27257689964
+          },
+          {
+            "atm_id": "ATM-0013",
+            "lat": 22.5856,
+            "lon": 88.2749,
+            "load": 56993.45164870473
+          },
+          {
+            "atm_id": "ATM-0023",
+            "lat": 22.5497,
+            "lon": 88.28052,
+            "load": 45496.60736061839
+          }
+        ]
+      },
+      {
+        "cluster": 4,
+        "stops": 18,
+        "km": 62.13768808233567,
+        "cash": 1329843.2098234354,
+        "hours": 6.5712562694111885,
+        "truck_cost": 305.4442229525636,
+        "path": [
+          {
+            "atm_id": "ATM-0022",
+            "lat": 22.51029,
+            "lon": 88.34316,
+            "load": 39927.440643770155
+          },
+          {
+            "atm_id": "ATM-0120",
+            "lat": 22.51219,
+            "lon": 88.3278,
+            "load": 115760.48140996942
+          },
+          {
+            "atm_id": "ATM-0015",
+            "lat": 22.51302,
+            "lon": 88.30331,
+            "load": 100500.15244701484
+          },
+          {
+            "atm_id": "ATM-0034",
+            "lat": 22.47224,
+            "lon": 88.33063,
+            "load": 56644.6805724829
+          },
+          {
+            "atm_id": "ATM-0003",
+            "lat": 22.44688,
+            "lon": 88.34247,
+            "load": 84406.19948056876
+          },
+          {
+            "atm_id": "ATM-0061",
+            "lat": 22.44077,
+            "lon": 88.33413,
+            "load": 108561.09632795825
+          },
+          {
+            "atm_id": "ATM-0018",
+            "lat": 22.43022,
+            "lon": 88.345,
+            "load": 58952.19874561517
+          },
+          {
+            "atm_id": "ATM-0039",
+            "lat": 22.40518,
+            "lon": 88.34964,
+            "load": 114464.90384476716
+          },
+          {
+            "atm_id": "ATM-0058",
+            "lat": 22.3937,
+            "lon": 88.3546,
+            "load": 48733.47715235129
+          },
+          {
+            "atm_id": "ATM-0097",
+            "lat": 22.39315,
+            "lon": 88.36702,
+            "load": 73695.67120722146
+          },
+          {
+            "atm_id": "ATM-0098",
+            "lat": 22.40653,
+            "lon": 88.36669,
+            "load": 93372.8796143492
+          },
+          {
+            "atm_id": "ATM-0012",
+            "lat": 22.41989,
+            "lon": 88.365,
+            "load": 118452.59142027155
+          },
+          {
+            "atm_id": "ATM-0041",
+            "lat": 22.42838,
+            "lon": 88.38804,
+            "load": 67240.6948039389
+          },
+          {
+            "atm_id": "ATM-0069",
+            "lat": 22.42462,
+            "lon": 88.39268,
+            "load": 54325.31157963363
+          },
+          {
+            "atm_id": "ATM-0108",
+            "lat": 22.44057,
+            "lon": 88.40495,
+            "load": 37616.843129252025
+          },
+          {
+            "atm_id": "ATM-0031",
+            "lat": 22.45674,
+            "lon": 88.3951,
+            "load": 45696.00899050329
+          },
+          {
+            "atm_id": "ATM-0001",
+            "lat": 22.47665,
+            "lon": 88.41231,
+            "load": 45556.594227466485
+          },
+          {
+            "atm_id": "ATM-0006",
+            "lat": 22.48609,
+            "lon": 88.39823,
+            "load": 65935.9842263009
+          }
+        ]
+      },
+      {
+        "cluster": 5,
+        "stops": 14,
+        "km": 86.72221034868787,
+        "cash": 1113111.6297138606,
+        "hours": 6.390740344956262,
+        "truck_cost": 311.5546666266298,
+        "path": [
+          {
+            "atm_id": "ATM-0063",
+            "lat": 22.62574,
+            "lon": 88.33319,
+            "load": 79099.10095105
+          },
+          {
+            "atm_id": "ATM-0091",
+            "lat": 22.62478,
+            "lon": 88.30573,
+            "load": 36176.474098024984
+          },
+          {
+            "atm_id": "ATM-0106",
+            "lat": 22.63507,
+            "lon": 88.3053,
+            "load": 74487.4190452097
+          },
+          {
+            "atm_id": "ATM-0092",
+            "lat": 22.69832,
+            "lon": 88.32565,
+            "load": 90756.30718086475
+          },
+          {
+            "atm_id": "ATM-0002",
+            "lat": 22.70003,
+            "lon": 88.28476,
+            "load": 106982.69487026904
+          },
+          {
+            "atm_id": "ATM-0078",
+            "lat": 22.7129,
+            "lon": 88.28072,
+            "load": 105947.30575662597
+          },
+          {
+            "atm_id": "ATM-0070",
+            "lat": 22.71839,
+            "lon": 88.27172,
+            "load": 94817.84244701485
+          },
+          {
+            "atm_id": "ATM-0029",
+            "lat": 22.72825,
+            "lon": 88.27819,
+            "load": 103820.84521946854
+          },
+          {
+            "atm_id": "ATM-0089",
+            "lat": 22.7454,
+            "lon": 88.27812,
+            "load": 51162.52769509238
+          },
+          {
+            "atm_id": "ATM-0005",
+            "lat": 22.74945,
+            "lon": 88.26076,
+            "load": 70081.39480393889
+          },
+          {
+            "atm_id": "ATM-0035",
+            "lat": 22.73123,
+            "lon": 88.26418,
+            "load": 104703.92480683839
+          },
+          {
+            "atm_id": "ATM-0009",
+            "lat": 22.71009,
+            "lon": 88.22504,
+            "load": 55903.97645012849
+          },
+          {
+            "atm_id": "ATM-0024",
+            "lat": 22.67068,
+            "lon": 88.23409,
+            "load": 52508.18574652467
+          },
+          {
+            "atm_id": "ATM-0090",
+            "lat": 22.63834,
+            "lon": 88.20591,
+            "load": 86663.63064280998
+          }
+        ]
+      },
+      {
+        "cluster": 6,
+        "stops": 17,
+        "km": 102.91844255400973,
+        "cash": 1353936.4610160014,
+        "hours": 7.6806147518003245,
+        "truck_cost": 315.58021422729104,
+        "path": [
+          {
+            "atm_id": "ATM-0026",
+            "lat": 22.62721,
+            "lon": 88.34679,
+            "load": 77832.58128049913
+          },
+          {
+            "atm_id": "ATM-0049",
+            "lat": 22.62885,
+            "lon": 88.37274,
+            "load": 89017.19684426083
+          },
+          {
+            "atm_id": "ATM-0007",
+            "lat": 22.61594,
+            "lon": 88.4382,
+            "load": 62132.36949696689
+          },
+          {
+            "atm_id": "ATM-0079",
+            "lat": 22.58491,
+            "lon": 88.51679,
+            "load": 56984.64293029314
+          },
+          {
+            "atm_id": "ATM-0068",
+            "lat": 22.56011,
+            "lon": 88.52803,
+            "load": 47089.1971208801
+          },
+          {
+            "atm_id": "ATM-0067",
+            "lat": 22.54563,
+            "lon": 88.45991,
+            "load": 111572.85012664649
+          },
+          {
+            "atm_id": "ATM-0103",
+            "lat": 22.52829,
+            "lon": 88.44917,
+            "load": 95217.97136324359
+          },
+          {
+            "atm_id": "ATM-0082",
+            "lat": 22.5515,
+            "lon": 88.42963,
+            "load": 92157.63424142469
+          },
+          {
+            "atm_id": "ATM-0021",
+            "lat": 22.55294,
+            "lon": 88.424,
+            "load": 110477.99281768146
+          },
+          {
+            "atm_id": "ATM-0105",
+            "lat": 22.57292,
+            "lon": 88.41878,
+            "load": 47987.371097890544
+          },
+          {
+            "atm_id": "ATM-0085",
+            "lat": 22.5838,
+            "lon": 88.40849,
+            "load": 78280.28276951997
+          },
+          {
+            "atm_id": "ATM-0004",
+            "lat": 22.57485,
+            "lon": 88.40121,
+            "load": 80451.40622916525
+          },
+          {
+            "atm_id": "ATM-0025",
+            "lat": 22.56113,
+            "lon": 88.37781,
+            "load": 51858.72137115666
+          },
+          {
+            "atm_id": "ATM-0017",
+            "lat": 22.51955,
+            "lon": 88.37924,
+            "load": 77015.50229526953
+          },
+          {
+            "atm_id": "ATM-0028",
+            "lat": 22.51776,
+            "lon": 88.35125,
+            "load": 93865.84773784029
+          },
+          {
+            "atm_id": "ATM-0052",
+            "lat": 22.5119,
+            "lon": 88.26229,
+            "load": 77951.58396779979
+          },
+          {
+            "atm_id": "ATM-0020",
+            "lat": 22.54708,
+            "lon": 88.32115,
+            "load": 104043.30932546305
+          }
+        ]
+      }
+    ],
+    "violations": [],
+    "max_stops": 18,
+    "cluster_sizes": [
+      18,
+      18,
+      18,
+      18,
+      17,
+      17,
+      14
+    ],
+    "total_km": 613.8309721161197,
+    "total_truck_cost": 2182.566705989906,
+    "cash_to_load_model": 9261933.338284371,
+    "cash_to_load_legacy": 9135451.328,
+    "target_model_total": 9888385.598284371,
+    "legacy_total": 9326168.487999998,
+    "atm_points": [
+      {
+        "atm_id": "ATM-0001",
+        "lat": 22.47665,
+        "lon": 88.41231,
+        "cluster": 4,
+        "target": 45556.594227466485,
+        "legacy": 43358.193199999994,
+        "load": 45556.594227466485,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0002",
+        "lat": 22.70003,
+        "lon": 88.28476,
+        "cluster": 5,
+        "target": 106982.69487026904,
+        "legacy": 99508.92606666668,
+        "load": 106982.69487026904,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0003",
+        "lat": 22.44688,
+        "lon": 88.34247,
+        "cluster": 4,
+        "target": 84479.46948056875,
+        "legacy": 77425.95886666668,
+        "load": 84406.19948056876,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0004",
+        "lat": 22.57485,
+        "lon": 88.40121,
+        "cluster": 6,
+        "target": 80451.40622916525,
+        "legacy": 75354.09466666669,
+        "load": 80451.40622916525,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0005",
+        "lat": 22.74945,
+        "lon": 88.26076,
+        "cluster": 5,
+        "target": 71082.09480393889,
+        "legacy": 68105.64693333332,
+        "load": 70081.39480393889,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0006",
+        "lat": 22.48609,
+        "lon": 88.39823,
+        "cluster": 4,
+        "target": 82076.9342263009,
+        "legacy": 78927.54613333332,
+        "load": 65935.9842263009,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0007",
+        "lat": 22.61594,
+        "lon": 88.4382,
+        "cluster": 6,
+        "target": 67669.10949696689,
+        "legacy": 64571.43513333333,
+        "load": 62132.36949696689,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0008",
+        "lat": 22.43372,
+        "lon": 88.23545,
+        "cluster": 2,
+        "target": 48086.848671192405,
+        "legacy": 44773.15219999999,
+        "load": 41830.72867119241,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0009",
+        "lat": 22.71009,
+        "lon": 88.22504,
+        "cluster": 5,
+        "target": 57078.27645012849,
+        "legacy": 54142.003066666664,
+        "load": 55903.97645012849,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0010",
+        "lat": 22.45117,
+        "lon": 88.44592,
+        "cluster": 0,
+        "target": 51728.6302216801,
+        "legacy": 48507.559799999995,
+        "load": 51728.6302216801,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0011",
+        "lat": 22.61172,
+        "lon": 88.51905,
+        "cluster": 1,
+        "target": 97094.18992174235,
+        "legacy": 90466.41613333335,
+        "load": 74928.86992174236,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0012",
+        "lat": 22.41989,
+        "lon": 88.365,
+        "cluster": 4,
+        "target": 118452.59142027155,
+        "legacy": 113413.64393333333,
+        "load": 118452.59142027155,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0013",
+        "lat": 22.5856,
+        "lon": 88.2749,
+        "cluster": 3,
+        "target": 57447.00164870473,
+        "legacy": 53548.68306666666,
+        "load": 56993.45164870473,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0014",
+        "lat": 22.4684,
+        "lon": 88.21545,
+        "cluster": 2,
+        "target": 68970.47774037982,
+        "legacy": 66460.38886666663,
+        "load": 66950.98774037982,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0015",
+        "lat": 22.51302,
+        "lon": 88.30331,
+        "cluster": 4,
+        "target": 101026.49244701484,
+        "legacy": 94380.755,
+        "load": 100500.15244701484,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0016",
+        "lat": 22.39137,
+        "lon": 88.28175,
+        "cluster": 2,
+        "target": 116164.90893980308,
+        "legacy": 108702.60846666666,
+        "load": 115129.45893980308,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0017",
+        "lat": 22.51955,
+        "lon": 88.37924,
+        "cluster": 6,
+        "target": 80874.79229526954,
+        "legacy": 75582.5154,
+        "load": 77015.50229526953,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0018",
+        "lat": 22.43022,
+        "lon": 88.345,
+        "cluster": 4,
+        "target": 68231.42874561517,
+        "legacy": 63191.30719999999,
+        "load": 58952.19874561517,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0019",
+        "lat": 22.50278,
+        "lon": 88.26928,
+        "cluster": 2,
+        "target": 49057.79512441323,
+        "legacy": 44992.255,
+        "load": 43130.72512441323,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0020",
+        "lat": 22.54708,
+        "lon": 88.32115,
+        "cluster": 6,
+        "target": 104332.92932546305,
+        "legacy": 98851.96019999999,
+        "load": 104043.30932546305,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0021",
+        "lat": 22.55294,
+        "lon": 88.424,
+        "cluster": 6,
+        "target": 116548.88281768146,
+        "legacy": 109080.82593333334,
+        "load": 110477.99281768146,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0022",
+        "lat": 22.51029,
+        "lon": 88.34316,
+        "cluster": 4,
+        "target": 41353.020643770156,
+        "legacy": 40074.308399999994,
+        "load": 39927.440643770155,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0023",
+        "lat": 22.5497,
+        "lon": 88.28052,
+        "cluster": 3,
+        "target": 49374.9573606184,
+        "legacy": 45589.58039999999,
+        "load": 45496.60736061839,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0024",
+        "lat": 22.67068,
+        "lon": 88.23409,
+        "cluster": 5,
+        "target": 56995.345746524676,
+        "legacy": 51725.15786666667,
+        "load": 52508.18574652467,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0025",
+        "lat": 22.56113,
+        "lon": 88.37781,
+        "cluster": 6,
+        "target": 51858.72137115666,
+        "legacy": 48617.937666666665,
+        "load": 51858.72137115666,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0026",
+        "lat": 22.62721,
+        "lon": 88.34679,
+        "cluster": 6,
+        "target": 81095.00128049914,
+        "legacy": 79508.68893333335,
+        "load": 77832.58128049913,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0027",
+        "lat": 22.45767,
+        "lon": 88.27216,
+        "cluster": 2,
+        "target": 105189.8917768446,
+        "legacy": 100433.56680000002,
+        "load": 103344.5017768446,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0028",
+        "lat": 22.51776,
+        "lon": 88.35125,
+        "cluster": 6,
+        "target": 101291.3677378403,
+        "legacy": 93457.88059999999,
+        "load": 93865.84773784029,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0029",
+        "lat": 22.72825,
+        "lon": 88.27819,
+        "cluster": 5,
+        "target": 116311.65521946854,
+        "legacy": 109989.15060000002,
+        "load": 103820.84521946854,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0030",
+        "lat": 22.66768,
+        "lon": 88.45204,
+        "cluster": 1,
+        "target": 88359.00441041104,
+        "legacy": 86417.40286666666,
+        "load": 84413.72441041104,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0031",
+        "lat": 22.45674,
+        "lon": 88.3951,
+        "cluster": 4,
+        "target": 45696.00899050329,
+        "legacy": 43275.62213333333,
+        "load": 45696.00899050329,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0032",
+        "lat": 22.61791,
+        "lon": 88.21156,
+        "cluster": 3,
+        "target": 61882.72827152426,
+        "legacy": 60421.3582,
+        "load": 60501.40827152426,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0033",
+        "lat": 22.73441,
+        "lon": 88.4107,
+        "cluster": 1,
+        "target": 55602.273133512885,
+        "legacy": 51355.70813333333,
+        "load": 54437.35313351289,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0034",
+        "lat": 22.47224,
+        "lon": 88.33063,
+        "cluster": 4,
+        "target": 61209.840572482906,
+        "legacy": 58122.23013333332,
+        "load": 56644.6805724829,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0035",
+        "lat": 22.73123,
+        "lon": 88.26418,
+        "cluster": 5,
+        "target": 117920.87480683839,
+        "legacy": 112521.93726666666,
+        "load": 104703.92480683839,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0036",
+        "lat": 22.47956,
+        "lon": 88.18892,
+        "cluster": 2,
+        "target": 82110.33330656757,
+        "legacy": 79586.61853333333,
+        "load": 82110.33330656757,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0037",
+        "lat": 22.52792,
+        "lon": 88.30449,
+        "cluster": 3,
+        "target": 67659.64018589041,
+        "legacy": 63502.83006666666,
+        "load": 59539.45018589041,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0038",
+        "lat": 22.51576,
+        "lon": 88.48691,
+        "cluster": 0,
+        "target": 118059.31808358876,
+        "legacy": 110891.05253333334,
+        "load": 118059.31808358876,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0039",
+        "lat": 22.40518,
+        "lon": 88.34964,
+        "cluster": 4,
+        "target": 114464.90384476716,
+        "legacy": 105637.75133333333,
+        "load": 114464.90384476716,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0040",
+        "lat": 22.65714,
+        "lon": 88.3638,
+        "cluster": 1,
+        "target": 104317.94754325636,
+        "legacy": 99478.33280000002,
+        "load": 94474.80754325636,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0041",
+        "lat": 22.42838,
+        "lon": 88.38804,
+        "cluster": 4,
+        "target": 71082.09480393889,
+        "legacy": 68241.01013333332,
+        "load": 67240.6948039389,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0042",
+        "lat": 22.4989,
+        "lon": 88.27626,
+        "cluster": 2,
+        "target": 100963.45126052672,
+        "legacy": 93132.75906666667,
+        "load": 88707.88126052672,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0043",
+        "lat": 22.46325,
+        "lon": 88.47296,
+        "cluster": 0,
+        "target": 82757.50850116601,
+        "legacy": 84334.80393333333,
+        "load": 70317.12850116601,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0044",
+        "lat": 22.47281,
+        "lon": 88.47299,
+        "cluster": 0,
+        "target": 77459.6839161634,
+        "legacy": 73684.85646666666,
+        "load": 76612.0439161634,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0045",
+        "lat": 22.58115,
+        "lon": 88.19746,
+        "cluster": 3,
+        "target": 107935.78337234852,
+        "legacy": 101994.73013333332,
+        "load": 101289.74337234852,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0046",
+        "lat": 22.68068,
+        "lon": 88.47009,
+        "cluster": 1,
+        "target": 51676.505108428806,
+        "legacy": 48552.581,
+        "load": 47326.48510842881,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0047",
+        "lat": 22.40531,
+        "lon": 88.46233,
+        "cluster": 0,
+        "target": 84403.06992214858,
+        "legacy": 81989.23460000001,
+        "load": 76007.94992214857,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0048",
+        "lat": 22.46344,
+        "lon": 88.5386,
+        "cluster": 0,
+        "target": 114051.19485481198,
+        "legacy": 105872.47206666665,
+        "load": 108369.85485481199,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0049",
+        "lat": 22.62885,
+        "lon": 88.37274,
+        "cluster": 6,
+        "target": 113701.10684426084,
+        "legacy": 105047.49173333333,
+        "load": 89017.19684426083,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0050",
+        "lat": 22.40378,
+        "lon": 88.28294,
+        "cluster": 2,
+        "target": 81911.82572705911,
+        "legacy": 79424.2232,
+        "load": 77552.39572705912,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0051",
+        "lat": 22.423,
+        "lon": 88.53443,
+        "cluster": 0,
+        "target": 101397.5300206988,
+        "legacy": 93433.85473333333,
+        "load": 101397.5300206988,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0052",
+        "lat": 22.5119,
+        "lon": 88.26229,
+        "cluster": 6,
+        "target": 96307.63396779977,
+        "legacy": 87013.29233333333,
+        "load": 77951.58396779979,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0053",
+        "lat": 22.51099,
+        "lon": 88.26018,
+        "cluster": 2,
+        "target": 71082.09480393889,
+        "legacy": 68031.06753333333,
+        "load": 68941.5848039389,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0054",
+        "lat": 22.39925,
+        "lon": 88.27351,
+        "cluster": 2,
+        "target": 116344.21504870984,
+        "legacy": 109336.6344,
+        "load": 103641.91504870984,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0055",
+        "lat": 22.74448,
+        "lon": 88.39445,
+        "cluster": 1,
+        "target": 70177.96045195179,
+        "legacy": 66941.11760000003,
+        "load": 64248.350451951796,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0056",
+        "lat": 22.39712,
+        "lon": 88.26928,
+        "cluster": 2,
+        "target": 55527.7712601291,
+        "legacy": 51134.97900000001,
+        "load": 51815.801260129105,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0057",
+        "lat": 22.57826,
+        "lon": 88.21208,
+        "cluster": 3,
+        "target": 112420.4953362303,
+        "legacy": 104095.67699999998,
+        "load": 111204.78533623031,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0058",
+        "lat": 22.3937,
+        "lon": 88.3546,
+        "cluster": 4,
+        "target": 57836.32715235129,
+        "legacy": 54946.934466666666,
+        "load": 48733.47715235129,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0059",
+        "lat": 22.42319,
+        "lon": 88.27711,
+        "cluster": 2,
+        "target": 106165.46638345023,
+        "legacy": 98775.47166666666,
+        "load": 91211.54638345022,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0060",
+        "lat": 22.60423,
+        "lon": 88.18214,
+        "cluster": 3,
+        "target": 61483.05207160674,
+        "legacy": 60060.95013333332,
+        "load": 61483.05207160674,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0061",
+        "lat": 22.44077,
+        "lon": 88.33413,
+        "cluster": 4,
+        "target": 108561.09632795825,
+        "legacy": 100666.16886666665,
+        "load": 108561.09632795825,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0062",
+        "lat": 22.70305,
+        "lon": 88.53601,
+        "cluster": 1,
+        "target": 45565.91784102673,
+        "legacy": 43398.48473333333,
+        "load": 42936.64784102673,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0063",
+        "lat": 22.62574,
+        "lon": 88.33319,
+        "cluster": 5,
+        "target": 81859.28095105001,
+        "legacy": 82677.93800000001,
+        "load": 79099.10095105,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0064",
+        "lat": 22.60922,
+        "lon": 88.196,
+        "cluster": 3,
+        "target": 77110.41231531791,
+        "legacy": 74156.64713333333,
+        "load": 75886.15231531792,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0065",
+        "lat": 22.6711,
+        "lon": 88.5,
+        "cluster": 1,
+        "target": 99402.6533633389,
+        "legacy": 91566.2118,
+        "load": 94364.47336333891,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0066",
+        "lat": 22.39963,
+        "lon": 88.4728,
+        "cluster": 0,
+        "target": 113701.10684426084,
+        "legacy": 105739.78286666668,
+        "load": 105991.96684426084,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0067",
+        "lat": 22.54563,
+        "lon": 88.45991,
+        "cluster": 6,
+        "target": 117271.66012664649,
+        "legacy": 109718.91420000003,
+        "load": 111572.85012664649,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0068",
+        "lat": 22.56011,
+        "lon": 88.52803,
+        "cluster": 6,
+        "target": 57080.1171208801,
+        "legacy": 52706.25266666667,
+        "load": 47089.1971208801,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0069",
+        "lat": 22.42462,
+        "lon": 88.39268,
+        "cluster": 4,
+        "target": 59034.88157963363,
+        "legacy": 55790.60573333333,
+        "load": 54325.31157963363,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0070",
+        "lat": 22.71839,
+        "lon": 88.27172,
+        "cluster": 5,
+        "target": 101026.49244701484,
+        "legacy": 93608.4072,
+        "load": 94817.84244701485,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0071",
+        "lat": 22.66766,
+        "lon": 88.39073,
+        "cluster": 1,
+        "target": 106963.21962209433,
+        "legacy": 99839.90520000002,
+        "load": 97716.82962209433,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0072",
+        "lat": 22.66068,
+        "lon": 88.45758,
+        "cluster": 1,
+        "target": 57037.73917387604,
+        "legacy": 51971.310999999994,
+        "load": 46599.149173876045,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0073",
+        "lat": 22.39861,
+        "lon": 88.45163,
+        "cluster": 0,
+        "target": 48324.17165593359,
+        "legacy": 44373.75273333333,
+        "load": 43143.651655933594,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0074",
+        "lat": 22.64983,
+        "lon": 88.42706,
+        "cluster": 1,
+        "target": 113369.53137911996,
+        "legacy": 104397.58233333332,
+        "load": 99206.92137911996,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0075",
+        "lat": 22.7382,
+        "lon": 88.50914,
+        "cluster": 1,
+        "target": 53970.75882393297,
+        "legacy": 50694.67479999999,
+        "load": 45590.808823932966,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0076",
+        "lat": 22.47172,
+        "lon": 88.50084,
+        "cluster": 0,
+        "target": 52492.720470628636,
+        "legacy": 49920.43326666665,
+        "load": 51337.70047062863,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0077",
+        "lat": 22.41117,
+        "lon": 88.44093,
+        "cluster": 0,
+        "target": 116713.5313923589,
+        "legacy": 110209.66973333333,
+        "load": 116713.5313923589,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0078",
+        "lat": 22.7129,
+        "lon": 88.28072,
+        "cluster": 5,
+        "target": 114445.76575662596,
+        "legacy": 107783.94479999998,
+        "load": 105947.30575662597,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0079",
+        "lat": 22.58491,
+        "lon": 88.51679,
+        "cluster": 6,
+        "target": 56984.64293029314,
+        "legacy": 52912.94493333332,
+        "load": 56984.64293029314,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0080",
+        "lat": 22.42229,
+        "lon": 88.28553,
+        "cluster": 2,
+        "target": 80369.27525138327,
+        "legacy": 78179.93819999998,
+        "load": 80369.27525138327,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0081",
+        "lat": 22.60823,
+        "lon": 88.27896,
+        "cluster": 3,
+        "target": 56895.104537416344,
+        "legacy": 54306.13673333334,
+        "load": 51811.95453741634,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0082",
+        "lat": 22.5515,
+        "lon": 88.42963,
+        "cluster": 6,
+        "target": 97448.0442414247,
+        "legacy": 91365.56706666667,
+        "load": 92157.63424142469,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0083",
+        "lat": 22.5302,
+        "lon": 88.28433,
+        "cluster": 3,
+        "target": 84398.644875797,
+        "legacy": 82318.22246666666,
+        "load": 74865.284875797,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0084",
+        "lat": 22.40109,
+        "lon": 88.2462,
+        "cluster": 2,
+        "target": 41362.06371985458,
+        "legacy": 38717.79519999999,
+        "load": 41362.06371985458,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0085",
+        "lat": 22.5838,
+        "lon": 88.40849,
+        "cluster": 6,
+        "target": 80641.95276951996,
+        "legacy": 78108.61893333332,
+        "load": 78280.28276951997,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0086",
+        "lat": 22.57374,
+        "lon": 88.25089,
+        "cluster": 3,
+        "target": 65067.018698390355,
+        "legacy": 61807.0628,
+        "load": 59142.71869839035,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0087",
+        "lat": 22.431,
+        "lon": 88.47213,
+        "cluster": 0,
+        "target": 41477.73887971031,
+        "legacy": 39737.97613333332,
+        "load": 37661.748879710314,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0088",
+        "lat": 22.67552,
+        "lon": 88.50444,
+        "cluster": 1,
+        "target": 60643.84673915046,
+        "legacy": 58065.55813333333,
+        "load": 59978.18673915046,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0089",
+        "lat": 22.7454,
+        "lon": 88.27812,
+        "cluster": 5,
+        "target": 60465.54769509238,
+        "legacy": 57819.21366666667,
+        "load": 51162.52769509238,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0090",
+        "lat": 22.63834,
+        "lon": 88.20591,
+        "cluster": 5,
+        "target": 101027.05064280998,
+        "legacy": 92274.55066666665,
+        "load": 86663.63064280998,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0091",
+        "lat": 22.62478,
+        "lon": 88.30573,
+        "cluster": 5,
+        "target": 41401.56409802498,
+        "legacy": 40236.24546666666,
+        "load": 36176.474098024984,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0092",
+        "lat": 22.69832,
+        "lon": 88.32565,
+        "cluster": 5,
+        "target": 101307.36718086475,
+        "legacy": 92548.37013333334,
+        "load": 90756.30718086475,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0093",
+        "lat": 22.43717,
+        "lon": 88.53289,
+        "cluster": 0,
+        "target": 108719.92529998587,
+        "legacy": 101289.874,
+        "load": 107502.35529998588,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0094",
+        "lat": 22.59363,
+        "lon": 88.24087,
+        "cluster": 3,
+        "target": 118452.59142027155,
+        "legacy": 113671.12586666664,
+        "load": 109766.79142027155,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0095",
+        "lat": 22.46795,
+        "lon": 88.48659,
+        "cluster": 0,
+        "target": 76546.31966485355,
+        "legacy": 72335.69139999998,
+        "load": 72587.97966485356,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0096",
+        "lat": 22.68803,
+        "lon": 88.49307,
+        "cluster": 1,
+        "target": 114136.98736745359,
+        "legacy": 105255.80286666665,
+        "load": 106603.7273674536,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0097",
+        "lat": 22.39315,
+        "lon": 88.36702,
+        "cluster": 4,
+        "target": 74443.53120722146,
+        "legacy": 71003.30113333334,
+        "load": 73695.67120722146,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0098",
+        "lat": 22.40653,
+        "lon": 88.36669,
+        "cluster": 4,
+        "target": 101819.8096143492,
+        "legacy": 92842.66319999998,
+        "load": 93372.8796143492,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0099",
+        "lat": 22.48474,
+        "lon": 88.44081,
+        "cluster": 0,
+        "target": 118452.59142027155,
+        "legacy": 116121.99246666668,
+        "load": 116557.32142027155,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0100",
+        "lat": 22.41651,
+        "lon": 88.26386,
+        "cluster": 2,
+        "target": 57490.54492409933,
+        "legacy": 54316.06319999998,
+        "load": 57127.014924099334,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0101",
+        "lat": 22.75,
+        "lon": 88.45067,
+        "cluster": 1,
+        "target": 85534.94531540146,
+        "legacy": 81139.93999999999,
+        "load": 82305.44531540146,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0102",
+        "lat": 22.6297,
+        "lon": 88.2366,
+        "cluster": 3,
+        "target": 112597.29114830108,
+        "legacy": 103980.85786666667,
+        "load": 101437.9911483011,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0103",
+        "lat": 22.52829,
+        "lon": 88.44917,
+        "cluster": 6,
+        "target": 107781.2613632436,
+        "legacy": 99987.92953333333,
+        "load": 95217.97136324359,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0104",
+        "lat": 22.49156,
+        "lon": 88.28907,
+        "cluster": 2,
+        "target": 83185.04286568474,
+        "legacy": 86233.36866666666,
+        "load": 83185.04286568474,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0105",
+        "lat": 22.57292,
+        "lon": 88.41878,
+        "cluster": 6,
+        "target": 49192.74109789055,
+        "legacy": 45652.356400000004,
+        "load": 47987.371097890544,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0106",
+        "lat": 22.63507,
+        "lon": 88.3053,
+        "cluster": 5,
+        "target": 74487.4190452097,
+        "legacy": 71321.35033333332,
+        "load": 74487.4190452097,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0107",
+        "lat": 22.64953,
+        "lon": 88.41507,
+        "cluster": 1,
+        "target": 100856.8142131065,
+        "legacy": 93669.27219999998,
+        "load": 88312.3442131065,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0108",
+        "lat": 22.44057,
+        "lon": 88.40495,
+        "cluster": 4,
+        "target": 41374.46312925203,
+        "legacy": 38607.34126666667,
+        "load": 37616.843129252025,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0109",
+        "lat": 22.48495,
+        "lon": 88.48256,
+        "cluster": 0,
+        "target": 88460.19552446065,
+        "legacy": 83918.66653333332,
+        "load": 82841.51552446066,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0110",
+        "lat": 22.53398,
+        "lon": 88.29922,
+        "cluster": 3,
+        "target": 96483.97313909495,
+        "legacy": 88998.2534,
+        "load": 96483.97313909495,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0111",
+        "lat": 22.46747,
+        "lon": 88.53868,
+        "cluster": 0,
+        "target": 74487.4190452097,
+        "legacy": 70633.12060000001,
+        "load": 67641.68904520968,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0112",
+        "lat": 22.41508,
+        "lon": 88.19117,
+        "cluster": 2,
+        "target": 41517.91417071324,
+        "legacy": 39453.815800000004,
+        "load": 38807.31417071324,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0113",
+        "lat": 22.40394,
+        "lon": 88.24545,
+        "cluster": 2,
+        "target": 81721.02864499773,
+        "legacy": 78940.77286666667,
+        "load": 79098.35864499773,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0114",
+        "lat": 22.68307,
+        "lon": 88.37247,
+        "cluster": 1,
+        "target": 76590.20750284176,
+        "legacy": 72732.57879999999,
+        "load": 66362.28750284176,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0115",
+        "lat": 22.43579,
+        "lon": 88.4495,
+        "cluster": 0,
+        "target": 81911.82572705911,
+        "legacy": 78139.3508,
+        "load": 76200.80572705912,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0116",
+        "lat": 22.60525,
+        "lon": 88.30391,
+        "cluster": 3,
+        "target": 59194.14257689964,
+        "legacy": 56244.36533333334,
+        "load": 56296.27257689964,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0117",
+        "lat": 22.62252,
+        "lon": 88.24505,
+        "cluster": 3,
+        "target": 118330.04685242256,
+        "legacy": 112605.53593333333,
+        "load": 113939.57685242256,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0118",
+        "lat": 22.61813,
+        "lon": 88.30228,
+        "cluster": 3,
+        "target": 102055.02053187418,
+        "legacy": 92936.73993333333,
+        "load": 93640.31053187417,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0119",
+        "lat": 22.55037,
+        "lon": 88.23769,
+        "cluster": 3,
+        "target": 104548.99041298115,
+        "legacy": 98639.93206666668,
+        "load": 90466.45041298114,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      },
+      {
+        "atm_id": "ATM-0120",
+        "lat": 22.51219,
+        "lon": 88.3278,
+        "cluster": 4,
+        "target": 115760.48140996942,
+        "legacy": 107880.40619999998,
+        "load": 115760.48140996942,
+        "priority": "ROUTINE",
+        "cash_source": "ESTIMATE"
+      }
+    ]
+  },
+  "registry": {
+    "checked": 14582,
+    "hits": 6,
+    "registry": "SANDBOX-PARTNER-REGISTRY"
+  },
+  "extraction": {
+    "cases": 25,
+    "auto_pass": 16,
+    "to_hitl": 9,
+    "wrong_auto_accepts": 0,
+    "gate": "PASS",
+    "per_kind": {
+      "clean": {
+        "n": 12,
+        "auto": 12,
+        "hitl": 0
+      },
+      "lower": {
+        "n": 3,
+        "auto": 3,
+        "hitl": 0
+      },
+      "european": {
+        "n": 4,
+        "auto": 0,
+        "hitl": 4
+      },
+      "ocr_noise": {
+        "n": 3,
+        "auto": 1,
+        "hitl": 2
+      },
+      "symbol": {
+        "n": 3,
+        "auto": 0,
+        "hitl": 3
+      }
+    },
+    "extractor": "RuleExtractor",
+    "note": "Gate = zero wrong auto-accepts. Replace RuleExtractor with a perimeter OCR/VLM and re-run before use."
+  },
+  "merchant_seed": {
+    "kits": 2748,
+    "transit_alerts": 586
+  },
+  "merchant": {
+    "kits": 2748,
+    "avg_transit_days": 3.51,
+    "avg_pct_of_sla_burned_before_delivery": 11.7,
+    "max_transit_days": 7.0,
+    "transit_alerts": 586,
+    "transit_distribution": [
+      {
+        "days": 0,
+        "kits": 95
+      },
+      {
+        "days": 1,
+        "kits": 134
+      },
+      {
+        "days": 2,
+        "kits": 265
+      },
+      {
+        "days": 3,
+        "kits": 811
+      },
+      {
+        "days": 4,
+        "kits": 857
+      },
+      {
+        "days": 5,
+        "kits": 408
+      },
+      {
+        "days": 6,
+        "kits": 163
+      },
+      {
+        "days": 7,
+        "kits": 15
+      }
+    ],
+    "sla_days": 30,
+    "activation_feed": "AWAITING_ACTIVATION_FEED",
+    "activations_loaded": 0,
+    "synthetic_activations": 0
+  },
+  "settlement_true": {
+    "status": "AWAITING_TREASURY_FEED",
+    "receipts_loaded": 0,
+    "contract": {
+      "table": "ctrl.cash_receipt",
+      "columns": [
+        "invoice_number",
+        "vendor_id",
+        "cash_received_date",
+        "amount_received"
+      ],
+      "note": "True on-time settlement and DSO are not computable without it."
+    }
+  },
+  "recovery": {
+    "status": "AWAITING_RECOVERY_FEED",
+    "alerts": 142,
+    "contract": {
+      "table": "ctrl.fraud_recovery",
+      "columns": [
+        "transaction_id",
+        "recovered_amount",
+        "recovered_on"
+      ]
+    },
+    "note": "Net savings per policy 3.1 needs recovered principal; the benefit shown elsewhere is gross of recovery."
+  },
+  "monitor": [
+    {
+      "model": "fraud",
+      "metric": "psi",
+      "feature": "transaction_amount",
+      "value": 0.004367769214521642,
+      "status": "OK"
+    },
+    {
+      "model": "fraud",
+      "metric": "psi",
+      "feature": "amt_ratio",
+      "value": 0.0038591625917570303,
+      "status": "OK"
+    },
+    {
+      "model": "fraud",
+      "metric": "psi",
+      "feature": "num_declined_30d",
+      "value": 5.995326223397787e-08,
+      "status": "OK"
+    },
+    {
+      "model": "fraud",
+      "metric": "psi",
+      "feature": "num_chargebacks_ever",
+      "value": 0.0,
+      "status": "OK"
+    },
+    {
+      "model": "fraud",
+      "metric": "psi",
+      "feature": "hour",
+      "value": 0.0004302116910378882,
+      "status": "OK"
+    },
+    {
+      "model": "fraud",
+      "metric": "prevalence_shift_abs",
+      "feature": null,
+      "value": 0.0021666666666666674,
+      "status": "OK"
+    },
+    {
+      "model": "scf_late",
+      "metric": "psi",
+      "feature": "total_amount",
+      "value": 0.0025333788401076087,
+      "status": "OK"
+    },
+    {
+      "model": "scf_late",
+      "metric": "psi",
+      "feature": "terms_days",
+      "value": 5.1033410021450234e-05,
+      "status": "OK"
+    },
+    {
+      "model": "scf_late",
+      "metric": "psi",
+      "feature": "days_ship_sched",
+      "value": 0.001757121156670484,
+      "status": "OK"
+    },
+    {
+      "model": "scf_late",
+      "metric": "late_rate_shift_abs",
+      "feature": null,
+      "value": 0.005159126089938293,
+      "status": "OK"
+    },
+    {
+      "model": "atm_q85",
+      "metric": "service_level_gap_abs",
+      "feature": null,
+      "value": 0.02827380952380952,
+      "status": "OK"
+    },
+    {
+      "model": "atm_q85",
+      "metric": "weekend_stockout_rate",
+      "feature": null,
+      "value": 0.13020833333333334,
+      "status": "OK"
+    }
+  ],
+  "reconciliation": [
+    {
+      "claim_id": "R01",
+      "claim": "BI shows 92.1% of funded invoices settle on time",
+      "source_doc": "05 inbox / 04 interviews",
+      "reported": "92.1%",
+      "verified": "Same SQL on supplied CSV = 100.0%; status-based paid = 65.45%",
+      "status": "NOT_VERIFIABLE",
+      "explanation": "The production snapshot is not in the pack. The defect is confirmed: payment_date IS NOT NULL is not a paid test (5,183 unpaid invoices carry a date)."
+    },
+    {
+      "claim_id": "R02",
+      "claim": "Base fraud rate ~2.05% (98/2 split)",
+      "source_doc": "01 overview / 02 policy",
+      "reported": "2.05%",
+      "verified": "2.705% (541 of 20,000)",
+      "status": "CONTRADICTED",
+      "explanation": "Warehouse extract is 32% higher than the policy figure. Thresholds and baselines must use a single reconciled label definition."
+    },
+    {
+      "claim_id": "R03",
+      "claim": "Browser is NULL on 41.7% of rows",
+      "source_doc": "01 overview",
+      "reported": "41.7%",
+      "verified": "41.105% (8221 rows)",
+      "status": "CONTRADICTED",
+      "explanation": "Close but not equal. The data engineer's '41,700 rows to drop' is a unit error: it is 8,221 rows, all structurally valid In-Store/ATM events."
+    },
+    {
+      "claim_id": "R04",
+      "claim": "Prototype accuracy of 98.0% proves the fraud model works",
+      "source_doc": "04 interviews",
+      "reported": "98.0%",
+      "verified": "Predict-all-legit = 97.30%",
+      "status": "CONTRADICTED",
+      "explanation": "A model that flags nothing scores ~97.3% accuracy. Accuracy is prohibited by policy 3.1; use cost-based net savings."
+    },
+    {
+      "claim_id": "R05",
+      "claim": "DSO stretched past 62 days",
+      "source_doc": "04 interviews / 05 / 06",
+      "reported": "62+ days",
+      "verified": "43.7 days invoice-to-status-Paid on eligible settled invoices",
+      "status": "NOT_VERIFIABLE",
+      "explanation": "Different definition (receivables-weighted DSO vs invoice-to-settlement) and no cash-receipt dates. Needs the Treasury feed."
+    },
+    {
+      "claim_id": "R06",
+      "claim": "38% excess ATM cash",
+      "source_doc": "01 / 06 MIS",
+      "reported": "38%",
+      "verified": "30.7% (legacy policy replay, last 28 days)",
+      "status": "CONTRADICTED",
+      "explanation": "The extract holds withdrawals only, no loaded balances. 38% is not reproducible from it; shown value assumes the legacy policy equals cash loaded."
+    },
+    {
+      "claim_id": "R07",
+      "claim": "First/Second Class orders are low-risk",
+      "source_doc": "02 policy / 04 interviews",
+      "reported": "auto-LOW",
+      "verified": "First Class 81.4% late, Second Class 81.2% late vs Standard 31.8%",
+      "status": "CONTRADICTED",
+      "explanation": "Expedited tiers are the WORST late-delivery risk. Scorer now blocks auto-LOW for them (policy override)."
+    },
+    {
+      "claim_id": "R08",
+      "claim": "ATM demand spikes in salary windows and on weekends",
+      "source_doc": "01 / 04",
+      "reported": "qualitative",
+      "verified": "Salary window +41.7%, weekend +24.4% vs baseline",
+      "status": "CONFIRMED",
+      "explanation": "Both effects present; flat 30-day average cannot represent them."
+    },
+    {
+      "claim_id": "R09",
+      "claim": "Two lenders funded the same authentic invoice",
+      "source_doc": "05 inbox",
+      "reported": "2 lenders",
+      "verified": "Internal duplicates: 225 (223 gated + 2 cancelled)",
+      "status": "NOT_VERIFIABLE",
+      "explanation": "Internal re-use is confirmed. A second lender cannot be seen without a cross-lender registry (sandbox adapter only)."
+    },
+    {
+      "claim_id": "R10",
+      "claim": "$4.8M invoice/payment fraud write-offs",
+      "source_doc": "06 MIS",
+      "reported": "$4.8M",
+      "verified": "Extract-scale: blocked duplicate principal USD 1,383,513; card fraud loss $264,687",
+      "status": "NOT_VERIFIABLE",
+      "explanation": "The write-off ledger is not in the pack; the extract is a sample."
+    }
+  ],
+  "model_cards": {
+    "fraud_lgbm": {
+      "name": "Fraud Scorer (LightGBM)",
+      "version": "lgbm-fraud-v2",
+      "owner": "Fraud Ops / FDE",
+      "intended_use": "Authorisation-time ALLOW/REVIEW/BLOCK with SHAP reason codes.",
+      "not_for": "Credit decisions; any use of post-event outcomes.",
+      "target": "is_fraud",
+      "features": [
+        "transaction_amount",
+        "amt_ratio",
+        "num_declined_30d",
+        "num_chargebacks_ever",
+        "hour",
+        "dow",
+        "merchant_category",
+        "channel",
+        "browser"
+      ],
+      "excluded_leakage": [
+        "fraud_amount_lost"
+      ],
+      "validation": "Chronological 60/15/25 split; threshold tuned on validation window only.",
+      "metrics": {
+        "pr_auc": 0.9993772902904994,
+        "recall": 0.9928571428571429,
+        "precision": 0.9788732394366197,
+        "net_benefit_gross_of_recovery": 64094.01999999999,
+        "reason_code_deterministic": true
+      },
+      "limitations": [
+        "Synthetic extract is perfectly separable by amt_ratio >= 2.41; real performance unknown.",
+        "Review cost $18 from policy; recoveries not loaded, so benefit is gross.",
+        "Block threshold 0.90 is an assumption."
+      ],
+      "monitoring": "OK",
+      "approval": "PENDING_MRM"
+    },
+    "scf_late": {
+      "name": "SCF Late-Delivery Scorer (LightGBM)",
+      "version": "lgbm-scf-late-v1",
+      "owner": "SCF Underwriting / FDE",
+      "intended_use": "Origination-time late-delivery risk tier with adverse-action reasons.",
+      "not_for": "Funding without the deterministic collateral gate.",
+      "target": "late_delivery",
+      "features": [
+        "total_amount",
+        "terms_days",
+        "days_ship_sched",
+        "shipping_mode",
+        "category_name",
+        "customer_segment",
+        "market",
+        "order_region",
+        "pay_type",
+        "order_channel"
+      ],
+      "excluded_leakage": [
+        "days_ship_real",
+        "delivery_status",
+        "late_delivery",
+        "ship_date",
+        "payment_status",
+        "payment_date"
+      ],
+      "validation": "Chronological 70/30 split by invoice date.",
+      "metrics": {
+        "roc_auc": 0.7517149971700614,
+        "pr_auc": 0.7506077241773552,
+        "base_late_rate": 0.5056,
+        "policy_overrides": 0
+      },
+      "limitations": [
+        "Late delivery is a proxy for credit risk; overdue-risk target is separate and weak (see run report).",
+        "Courier tier carries most of the signal."
+      ],
+      "monitoring": "OK",
+      "approval": "PENDING_MRM"
+    },
+    "atm_q85": {
+      "name": "ATM Cash Quantile Forecaster",
+      "version": "hgb-q85-v1",
+      "owner": "Retail Cash & CIT / FDE",
+      "intended_use": "Daily 85th-percentile cash position per ATM (policy 3.2).",
+      "not_for": "Operating on a network that differs from the 120-ATM sample without re-validation.",
+      "target": "withdrawal_amount",
+      "features": [
+        "dow",
+        "is_weekend",
+        "is_salary_window",
+        "lag7",
+        "roll28",
+        "roll7"
+      ],
+      "excluded_leakage": [],
+      "validation": "Last 28 days held out; 28 days before used for conformal calibration.",
+      "metrics": {
+        "model_stockout": 0.12172619047619047,
+        "legacy_stockout": 0.04017857142857143,
+        "model_excess": 0.10408208051583039,
+        "legacy_excess": 0.3069192346098901
+      },
+      "limitations": [
+        "No loaded-balance history: position is the policy output.",
+        "120 of 1,200 ATMs."
+      ],
+      "monitoring": "OK",
+      "approval": "PENDING_MRM"
+    }
+  },
+  "mrm": {
+    "fraud_lgbm": {
+      "sha": "1b0f20b4f870588f298370f9ff76c7119c7f773c1865607a2ef08ec738554e70",
+      "replayed": 0
+    },
+    "scf_late": {
+      "sha": "be0c162677072d69558532c0147533b6aa4efdacf195a2df1c7edf7911764dab",
+      "replayed": 0
+    },
+    "atm_q85": {
+      "sha": "79fa7c3b2836e3a34c64defc8000036f691192e56bcde54f89bb4c47d707fce0",
+      "replayed": 0
+    }
+  },
+  "controls": [
+    {
+      "area": "CONTRACT",
+      "subject": "raw.ar_invoices",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "10 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.ar_invoices",
+      "check": "feed_delivered",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "15,000 rows",
+      "expected": "> 0 rows"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.ar_invoices",
+      "check": "key_unique(invoice_row_id)",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "0 repeated keys",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.ar_invoices",
+      "check": "required_columns_not_null",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "no nulls",
+      "expected": "0 nulls in required columns"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.ar_invoices",
+      "check": "amount_not_negative",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "0 violating rows",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.ar_invoices",
+      "check": "due_date_not_before_invoice_date",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "0 violating rows",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.erp_orders",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "6 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.erp_orders",
+      "check": "feed_delivered",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "15,000 rows",
+      "expected": "> 0 rows"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.erp_orders",
+      "check": "key_unique(order_item_id)",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "0 repeated keys",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.erp_orders",
+      "check": "required_columns_not_null",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "no nulls",
+      "expected": "0 nulls in required columns"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.erp_orders",
+      "check": "scheduled_days_not_negative",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "0 violating rows",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.card_events",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "10 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.card_events",
+      "check": "feed_delivered",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "20,000 rows",
+      "expected": "> 0 rows"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.card_events",
+      "check": "key_unique(transaction_id)",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "0 repeated keys",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.card_events",
+      "check": "required_columns_not_null",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "no nulls",
+      "expected": "0 nulls in required columns"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.card_events",
+      "check": "amount_not_negative",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "0 violating rows",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.card_events",
+      "check": "fraud_label_is_binary",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "0 violating rows",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.atm_logs",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "5 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.atm_logs",
+      "check": "feed_delivered",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "21,600 rows",
+      "expected": "> 0 rows"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.atm_logs",
+      "check": "key_unique(atm_id,log_date)",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "0 repeated keys",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.atm_logs",
+      "check": "required_columns_not_null",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "no nulls",
+      "expected": "0 nulls in required columns"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.atm_logs",
+      "check": "withdrawal_not_negative",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "0 violating rows",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.atm_balance",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "4 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "raw.atm_balance",
+      "check": "feed_delivered",
+      "status": "AWAITING_FEED",
+      "severity": "INFO",
+      "observed": "0 rows",
+      "expected": "owner ATM switch / CIT partner to deliver ATM cash balance and loads"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "ctrl.cash_receipt",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "5 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "ctrl.cash_receipt",
+      "check": "feed_delivered",
+      "status": "AWAITING_FEED",
+      "severity": "INFO",
+      "observed": "0 rows",
+      "expected": "owner Treasury to deliver Bank cash receipts"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "ctrl.fraud_recovery",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "4 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "ctrl.fraud_recovery",
+      "check": "feed_delivered",
+      "status": "AWAITING_FEED",
+      "severity": "INFO",
+      "observed": "0 rows",
+      "expected": "owner Fraud Ops to deliver Fraud recoveries / chargebacks"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "merch.shipment_event",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "4 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "merch.shipment_event",
+      "check": "feed_delivered",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "2,748 rows",
+      "expected": "> 0 rows"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "merch.shipment_event",
+      "check": "key_unique(event_id)",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "0 repeated keys",
+      "expected": "0"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "merch.shipment_event",
+      "check": "required_columns_not_null",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "no nulls",
+      "expected": "0 nulls in required columns"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "merch.activation_event",
+      "check": "schema_matches_contract",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "2 columns match",
+      "expected": "all contracted columns present with the contracted type"
+    },
+    {
+      "area": "CONTRACT",
+      "subject": "merch.activation_event",
+      "check": "feed_delivered",
+      "status": "AWAITING_FEED",
+      "severity": "INFO",
+      "observed": "0 rows",
+      "expected": "owner Acquiring to deliver Merchant activation events"
+    },
+    {
+      "area": "PII",
+      "subject": "raw + merch",
+      "check": "every_column_classified",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "85 of 85 classified",
+      "expected": "every column in the perimeter has a classification"
+    },
+    {
+      "area": "PII",
+      "subject": "raw + merch",
+      "check": "no_direct_identifier_columns",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "none found",
+      "expected": "no name, email, phone, address, PAN or account-number column lands in the warehouse"
+    },
+    {
+      "area": "PII",
+      "subject": "raw.ar_invoices, raw.card_events",
+      "check": "pseudonymous_ids_unreadable_outside_data_eng",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "6 roles checked, none can read",
+      "expected": "only m_data_eng may SELECT"
+    },
+    {
+      "area": "PII",
+      "subject": "ctrl.fraud_score_masked",
+      "check": "masked_view_exposes_no_raw_identifier",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "identifier appears only as customer_pseudonym",
+      "expected": "no pseudonymous-id column passes through unmasked"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "fraud_lgbm",
+      "check": "no_post_event_feature",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "9 features, none forbidden",
+      "expected": "features share nothing with the post-event / target list"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "scf_late",
+      "check": "no_post_event_feature",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "10 features, none forbidden",
+      "expected": "features share nothing with the post-event / target list"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "atm_q85",
+      "check": "no_post_event_feature",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "6 features, none forbidden",
+      "expected": "features share nothing with the post-event / target list"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "atm_q85",
+      "check": "point_in_time_future_perturbation",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "0 of 16,440 feature rows (up to and including 2025-08-29) changed when all withdrawals from 2025-08-29 on were multiplied by 10",
+      "expected": "0: features at day D use only days before D"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "fraud_lgbm",
+      "check": "chronological_split",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "train ends 2025-08-03 07:56:00, test starts 2025-08-11 16:00:00",
+      "expected": "train window ends before the test window starts"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "scf_late",
+      "check": "chronological_split",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "train ends 2025-09-09, test starts 2025-09-10",
+      "expected": "train window ends before the test window starts"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "fraud_lgbm",
+      "check": "single_feature_auc:transaction_amount",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "AUC 0.912",
+      "expected": "< 0.97: above this the label is probably a function of the feature in the source data"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "fraud_lgbm",
+      "check": "single_feature_auc:amt_ratio",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "observed": "AUC 1.000",
+      "expected": "< 0.97: above this the label is probably a function of the feature in the source data"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "fraud_lgbm",
+      "check": "single_feature_auc:num_declined_30d",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "AUC 0.620",
+      "expected": "< 0.97: above this the label is probably a function of the feature in the source data"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "fraud_lgbm",
+      "check": "single_feature_auc:num_chargebacks_ever",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "AUC 0.573",
+      "expected": "< 0.97: above this the label is probably a function of the feature in the source data"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "fraud_lgbm",
+      "check": "single_feature_auc:hour",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "AUC 0.510",
+      "expected": "< 0.97: above this the label is probably a function of the feature in the source data"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "scf_late",
+      "check": "single_feature_auc:total_amount",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "AUC 0.512",
+      "expected": "< 0.97"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "scf_late",
+      "check": "single_feature_auc:terms_days",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "AUC 0.504",
+      "expected": "< 0.97"
+    },
+    {
+      "area": "LINEAGE",
+      "subject": "scf_late",
+      "check": "single_feature_auc:days_ship_sched",
+      "status": "PASS",
+      "severity": "HIGH",
+      "observed": "AUC 0.699",
+      "expected": "< 0.97"
+    },
+    {
+      "area": "GENAI_BOUNDARY",
+      "subject": "decision modules",
+      "check": "no_llm_or_network_client",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "17 modules scanned, none import an LLM or network client",
+      "expected": "scoring, funding and dispatch code cannot call an external hosted model"
+    },
+    {
+      "area": "GENAI_BOUNDARY",
+      "subject": "extraction",
+      "check": "extraction_never_feeds_a_scoring_module",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "no scoring, dispatch or monitoring module imports the extraction module",
+      "expected": "extraction output never reaches a score"
+    },
+    {
+      "area": "GENAI_BOUNDARY",
+      "subject": "scf_flow",
+      "check": "extraction_is_confidence_gated_to_hitl",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "low-confidence fields go to the EXTRACTION_EXCEPTION queue; accepted fields enter only the deterministic validation and fingerprint gate",
+      "expected": "the one intake that calls extraction gates it on confidence and routes doubt to a person"
+    },
+    {
+      "area": "AUDIT",
+      "subject": "ctrl.audit_event",
+      "check": "update_is_rejected",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "UPDATE on an existing row was refused",
+      "expected": "an UPDATE on an existing row is refused by the database"
+    },
+    {
+      "area": "AUDIT",
+      "subject": "ctrl.model_change_event",
+      "check": "update_is_rejected",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "observed": "UPDATE on an existing row was refused",
+      "expected": "an UPDATE on an existing row is refused by the database"
+    }
+  ],
+  "incidents_opened": [],
+  "roadmap_decisions_replayed": 0,
+  "roadmap": {
+    "dependencies": [
+      {
+        "dep_id": "DEP-01",
+        "title": "Bank cash receipts",
+        "kind": "FEED",
+        "owner": "Treasury",
+        "needed_by_day": 35,
+        "basis": "Blueprint P0: settlement truth; phase 2 reconciliation design",
+        "blocks": "True on-time settlement and DSO (story 1.5); first production slice step 4",
+        "source_table": "ctrl.cash_receipt",
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "AWAITING_FEED",
+        "rows": 0,
+        "synthetic_rows": 0,
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-02",
+        "title": "Fraud recoveries and chargeback outcomes",
+        "kind": "FEED",
+        "owner": "Fraud Operations",
+        "needed_by_day": 65,
+        "basis": "Phase 3 threshold optimisation needs net-of-recovery benefit",
+        "blocks": "Net savings per policy 3.1 (story 2.4)",
+        "source_table": "ctrl.fraud_recovery",
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "AWAITING_FEED",
+        "rows": 0,
+        "synthetic_rows": 0,
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-03",
+        "title": "Merchant activation events",
+        "kind": "FEED",
+        "owner": "Acquiring",
+        "needed_by_day": 65,
+        "basis": "Phase 3 activation tracker",
+        "blocks": "SLA breach measurement (story 3.3)",
+        "source_table": "merch.activation_event",
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "AWAITING_FEED",
+        "rows": 0,
+        "synthetic_rows": 0,
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-04",
+        "title": "ATM cash balance and loaded amounts",
+        "kind": "FEED",
+        "owner": "ATM switch / CIT partner",
+        "needed_by_day": 35,
+        "basis": "Blueprint P1: ATM data readiness before model and routing build",
+        "blocks": "Measured balances replace estimates; real URGENT labels (story 4.4)",
+        "source_table": "raw.atm_balance",
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "AWAITING_FEED",
+        "rows": 0,
+        "synthetic_rows": 0,
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-05",
+        "title": "Live 3PL proof-of-delivery events",
+        "kind": "INTEGRATION",
+        "owner": "Merchant Operations / 3PL",
+        "needed_by_day": 35,
+        "basis": "Blueprint P1: POD completeness and SLA UAT",
+        "blocks": "POD clock on live data (story 3.2); the 2,748 kits today are seeded from ERP",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-06",
+        "title": "Real cross-lender duplicate registry",
+        "kind": "INTEGRATION",
+        "owner": "Risk / partner lenders",
+        "needed_by_day": 65,
+        "basis": "Phase 3 exception workflows",
+        "blocks": "External duplicate check beyond the sandbox (story 1.6)",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-07",
+        "title": "Perimeter OCR / vision extractor",
+        "kind": "INTEGRATION",
+        "owner": "CTO / Security",
+        "needed_by_day": 65,
+        "basis": "Phase 3 bounded document extraction",
+        "blocks": "Replaces the rule-based stand-in; must clear the 25-case golden gate (story 1.7)",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-08",
+        "title": "Full 1,200-ATM network extract",
+        "kind": "INTEGRATION",
+        "owner": "ATM switch",
+        "needed_by_day": 65,
+        "basis": "Case study: sample covers 120 of 1,200",
+        "blocks": "Scaling the cash plan beyond 120 ATMs (story 4.4)",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-09",
+        "title": "CIT service windows, vault limits and staffing",
+        "kind": "INTEGRATION",
+        "owner": "CIT partner",
+        "needed_by_day": 65,
+        "basis": "Blueprint section 5 data dependencies",
+        "blocks": "Dispatch feasibility beyond stop, capacity and shift checks",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-10",
+        "title": "Enterprise identity for API callers (SSO / OIDC and MFA)",
+        "kind": "INTEGRATION",
+        "owner": "CTO / Security",
+        "needed_by_day": 65,
+        "basis": "Pipeline 7 ships per-user bearer tokens managed by CLI; a bank would federate identity",
+        "blocks": "Removes static secrets and gives central joiner-mover-leaver control (story 5.13)",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-11",
+        "title": "Scheduler and alert delivery for monitoring",
+        "kind": "INTEGRATION",
+        "owner": "CTO / FDE",
+        "needed_by_day": 75,
+        "basis": "Blueprint P2: operational readiness",
+        "blocks": "Continuous monitoring and incident alerts (story 5.12)",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-12",
+        "title": "Confirm KPI definitions and financial baselines",
+        "kind": "DECISION",
+        "owner": "CFO / FDE",
+        "needed_by_day": 15,
+        "basis": "Blueprint P0: baseline sign-off",
+        "blocks": "Every KPI shown in the pack",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-13",
+        "title": "Confirm business assumptions with accountable owners (15 inputs are assumptions)",
+        "kind": "DECISION",
+        "owner": "Each domain owner (see Assumptions)",
+        "needed_by_day": 15,
+        "basis": "Blueprint P0: confirm definitions",
+        "blocks": "Numbers that rest on an assumption, not policy or interview",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-14",
+        "title": "Approve the POD-anchored activation SLA definition",
+        "kind": "DECISION",
+        "owner": "Merchant Operations / Policy",
+        "needed_by_day": 35,
+        "basis": "Case study recommendation 4",
+        "blocks": "Merchant SLA clock and breach reporting",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-15",
+        "title": "Choose the ATM service-level trade-off",
+        "kind": "DECISION",
+        "owner": "Head of Retail Cash & CIT",
+        "needed_by_day": 35,
+        "basis": "Forecast trades stockouts against excess cash; the target is a business choice",
+        "blocks": "Cash position policy and the replacement of flat buffers",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-16",
+        "title": "Data Engineering certification of source extracts",
+        "kind": "SIGNOFF",
+        "owner": "Data Engineering",
+        "needed_by_day": 15,
+        "basis": "Phase 1 exit criterion",
+        "blocks": "Phase 1 exit",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-17",
+        "title": "Security review of the in-perimeter design",
+        "kind": "SIGNOFF",
+        "owner": "Security",
+        "needed_by_day": 65,
+        "basis": "Phase 3 exit criterion",
+        "blocks": "Phase 3 exit; controlled pilot",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-18",
+        "title": "Business workflow UAT and acceptance criteria",
+        "kind": "SIGNOFF",
+        "owner": "CFO and domain owners",
+        "needed_by_day": 65,
+        "basis": "Phase 3 exit criterion; blueprint checklist item 10",
+        "blocks": "Phase 3 exit; controlled pilot",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      },
+      {
+        "dep_id": "DEP-19",
+        "title": "MRM independent validation of the three models",
+        "kind": "SIGNOFF",
+        "owner": "Model Risk Management",
+        "needed_by_day": 80,
+        "basis": "Phase 4: MRM validation and approvals",
+        "blocks": "Any model relied on in production",
+        "source_table": null,
+        "due_date": null,
+        "due_set_by": null,
+        "closed_by": null,
+        "closed_at": null,
+        "close_note": null,
+        "status": "OPEN",
+        "undated": true
+      }
+    ],
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Discovery and forensic audit",
+        "days": "1-15",
+        "criteria": [
+          {
+            "id": "1.1",
+            "criterion": "Business owners agree on the problem definitions",
+            "state": "HUMAN_ONLY",
+            "evidence": "KPI baselines and 10 reported-vs-verified claims are assembled; agreement is a person's act",
+            "owner": "CFO / FDE"
+          },
+          {
+            "id": "1.2",
+            "criterion": "Data Engineering certifies source extracts",
+            "state": "EVIDENCE_READY",
+            "evidence": "30 contract checks pass; 4 feeds have a contract but no data; DQ findings are listed under Data quality",
+            "owner": "Data Engineering"
+          },
+          {
+            "id": "1.3",
+            "criterion": "MRM confirms model scope and validation requirements",
+            "state": "EVIDENCE_READY",
+            "evidence": "3 model cards state intended use, not-for, target, validation and limitations",
+            "owner": "Model Risk Management"
+          },
+          {
+            "id": "1.4",
+            "criterion": "Missing data owners and delivery dates are assigned",
+            "state": "NOT_MET",
+            "evidence": "19 of 19 dependencies have an owner; 0 have a delivery date or are already delivered",
+            "owner": "Programme lead"
+          }
+        ],
+        "summary": {
+          "HUMAN_ONLY": 1,
+          "EVIDENCE_READY": 2,
+          "NOT_MET": 1
+        }
+      },
+      {
+        "phase": 2,
+        "name": "Foundational controls",
+        "days": "16-35",
+        "criteria": [
+          {
+            "id": "2.1",
+            "criterion": "Duplicate invoice test cases are blocked deterministically",
+            "state": "MET",
+            "evidence": "223 duplicate-collateral invoices blocked; 0 duplicate fingerprints among ELIGIBLE invoices; the registry rejects a second claim even from raw SQL (tested)",
+            "owner": "SCF Operations"
+          },
+          {
+            "id": "2.2",
+            "criterion": "Payment reporting matches reconciled source-of-truth status",
+            "state": "BLOCKED_ON_FEED",
+            "evidence": "Status-based paid rate 65.4% replaces the naive 100%; true on-time settlement needs bank receipts (0 loaded)",
+            "owner": "Treasury"
+          },
+          {
+            "id": "2.3",
+            "criterion": "Event schemas are approved",
+            "state": "EVIDENCE_READY",
+            "evidence": "9 of 9 data contracts match their live schema; approval of the merchant event schema is outstanding",
+            "owner": "Merchant Operations / Engineering"
+          },
+          {
+            "id": "2.4",
+            "criterion": "Feature timing and leakage rules are documented",
+            "state": "MET",
+            "evidence": "0 critical lineage failures; ATM features proven point-in-time by perturbation; 1 non-critical finding(s) for the approver (fraud amt_ratio separates the extract perfectly)",
+            "owner": "FDE / MRM"
+          }
+        ],
+        "summary": {
+          "MET": 2,
+          "BLOCKED_ON_FEED": 1,
+          "EVIDENCE_READY": 1
+        }
+      },
+      {
+        "phase": 3,
+        "name": "Intelligence and workflow build",
+        "days": "36-65",
+        "criteria": [
+          {
+            "id": "3.1",
+            "criterion": "Models pass initial out-of-time validation",
+            "state": "PARTIAL",
+            "evidence": "Chronological splits: SCF late-delivery ROC-AUC 0.75; ATM model vs legacy backtest on the last 28 days. Fraud PR-AUC 0.999 is not informative: the synthetic extract is separable by one feature",
+            "owner": "FDE / MRM"
+          },
+          {
+            "id": "3.2",
+            "criterion": "SHAP / reason-code outputs are reproducible",
+            "state": "MET",
+            "evidence": "Deterministic across repeated runs on 420 fraud reason rows; SCF HIGH tier carries reasons",
+            "owner": "FDE"
+          },
+          {
+            "id": "3.3",
+            "criterion": "Business users complete workflow UAT",
+            "state": "HUMAN_ONLY",
+            "evidence": "Operations consoles for SCF, fraud, merchant and ATM exist; no UAT session is recorded",
+            "owner": "CFO and domain owners"
+          },
+          {
+            "id": "3.4",
+            "criterion": "Security and MRM reviews have no unresolved critical blockers",
+            "state": "HUMAN_ONLY",
+            "evidence": "0 critical control failures in the automated checks; no security or MRM review is recorded",
+            "owner": "Security / MRM"
+          }
+        ],
+        "summary": {
+          "PARTIAL": 1,
+          "MET": 1,
+          "HUMAN_ONLY": 2
+        }
+      },
+      {
+        "phase": 4,
+        "name": "Pilot, validation and handover",
+        "days": "66-90",
+        "criteria": [
+          {
+            "id": "4.1",
+            "criterion": "MRM approval for in-scope quantitative models",
+            "state": "NOT_MET",
+            "evidence": "0 of 3 current models approved",
+            "owner": "Model Risk Management"
+          },
+          {
+            "id": "4.2",
+            "criterion": "Incident, fallback and rollback processes validated",
+            "state": "PARTIAL",
+            "evidence": "Incident, fallback (fraud, SCF and ATM enforced) and review are tested. Rollback has only been exercised in tests, never on a signed production artefact",
+            "owner": "CTO / MRM"
+          },
+          {
+            "id": "4.3",
+            "criterion": "Shadow-mode comparison with legacy decisions",
+            "state": "PARTIAL",
+            "evidence": "ATM model vs legacy policy is backtested. No legacy fraud or SCF decision log is in the pack to compare against",
+            "owner": "Domain owners"
+          },
+          {
+            "id": "4.4",
+            "criterion": "Formal business-owner approval",
+            "state": "HUMAN_ONLY",
+            "evidence": "No business-owner approval is recorded; acceptance criteria are unsigned",
+            "owner": "CFO"
+          },
+          {
+            "id": "4.5",
+            "criterion": "Runbooks, training and handover",
+            "state": "EVIDENCE_READY",
+            "evidence": "Fallback and rollback procedures are written into the steering pack appendix; no training is recorded",
+            "owner": "FDE / Operations"
+          }
+        ],
+        "summary": {
+          "NOT_MET": 1,
+          "PARTIAL": 2,
+          "HUMAN_ONLY": 1,
+          "EVIDENCE_READY": 1
+        }
+      }
+    ],
+    "checklist": [
+      {
+        "n": 1,
+        "item": "Every business symptom maps to a verified or explicitly unverified root cause",
+        "state": "MET",
+        "evidence": "10 claims checked: 1 confirmed, 5 contradicted, 4 explicitly not verifiable from the pack"
+      },
+      {
+        "n": 2,
+        "item": "Every root cause maps to a control, workflow or data remediation",
+        "state": "EVIDENCE_READY",
+        "evidence": "Architecture page and decision log map each; a reviewer must agree"
+      },
+      {
+        "n": 3,
+        "item": "Every data gap has an owner and delivery date",
+        "state": "NOT_MET",
+        "evidence": "19 dependencies, all with an owner; 19 have no delivery date: DEP-01, DEP-02, DEP-03, DEP-04, DEP-05, DEP-06 ..."
+      },
+      {
+        "n": 4,
+        "item": "Every model has a defined target, decision timestamp and validation plan",
+        "state": "PARTIAL",
+        "evidence": "Target and validation plan are on all 3 model cards; the decision timestamp is not a recorded card field"
+      },
+      {
+        "n": 5,
+        "item": "Every high-impact action has a deterministic policy gate",
+        "state": "EVIDENCE_READY",
+        "evidence": "Funding gate (registry constraint), fraud thresholds from policy, dispatch constraints; a reviewer must agree the list is complete"
+      },
+      {
+        "n": 6,
+        "item": "Every exception has a human owner and evidence packet",
+        "state": "PARTIAL",
+        "evidence": "0 queue cases lack an evidence packet; the queue records who resolved a case but has no assignee field"
+      },
+      {
+        "n": 7,
+        "item": "Every business outcome is measured from reconciled source data",
+        "state": "PARTIAL",
+        "evidence": "Fraud benefit is gross of recovery (AWAITING_RECOVERY_FEED); settlement is status-based until receipts load (0 loaded); ATM outcome feeds are contracts only"
+      },
+      {
+        "n": 8,
+        "item": "Security, privacy, MRM and operational resilience are represented",
+        "state": "PARTIAL",
+        "evidence": "0 critical control failures; the control-plane scorecard lists the gaps (encryption, secrets, SSO and MFA, scheduler)"
+      },
+      {
+        "n": 9,
+        "item": "The first pilot slice is achievable with available data and integrations",
+        "state": "MET",
+        "evidence": "SCF verify-then-fund slice: invoice intake, fingerprint, atomic reservation, payment reconciliation, underwriter queue, audit and CFO dashboard all exist and run on the supplied data"
+      },
+      {
+        "n": 10,
+        "item": "CFO and domain owners approve acceptance criteria",
+        "state": "HUMAN_ONLY",
+        "evidence": "No acceptance is recorded"
+      }
+    ],
+    "gate": {
+      "verdict": "NOT_READY",
+      "blockers": [
+        "1.4 Missing data owners and delivery dates are assigned: 19 of 19 dependencies have an owner; 0 have a delivery date or are already delivered",
+        "2.2 Payment reporting matches reconciled source-of-truth status: Status-based paid rate 65.4% replaces the naive 100%; true on-time settlement needs bank receipts (0 loaded)",
+        "4.1 MRM approval for in-scope quantitative models: 0 of 3 current models approved",
+        "19 dependencies have no delivery date"
+      ],
+      "signatures_outstanding": 8,
+      "rule": "READY only when no criterion is NOT_MET or BLOCKED_ON_FEED and every dependency is dated. Signatures remain people's."
+    },
+    "decisions": [
+      {
+        "n": 1,
+        "decision": "Reject RFC-042 as the quantitative scoring architecture",
+        "recommendation": "APPROVE",
+        "evidence": "Scoring, funding and dispatch code contains no LLM or network client (scanned); models are in-perimeter gradient-boosted trees with deterministic reasons; generative AI is limited to bounded extraction behind a confidence gate.",
+        "conditions": [
+          "Per blueprint section 6; the RFC text itself is not part of this pack's data and was not re-tested here"
+        ]
+      },
+      {
+        "n": 2,
+        "decision": "Approve Verify-Then-Fund as the target architecture",
+        "recommendation": "APPROVE",
+        "evidence": "223 fingerprints repeat across different order items; the gate blocks them and the registry rejects a second claim even from raw SQL.",
+        "conditions": [
+          "Duplicate fingerprints prove key reuse, not confirmed cross-lender fraud",
+          "Cross-lender check is a sandbox until DEP-06 is delivered"
+        ]
+      },
+      {
+        "n": 3,
+        "decision": "Prioritise deterministic SCF collateral and settlement controls first",
+        "recommendation": "APPROVE",
+        "evidence": "The legacy dashboard reports 100% paid; payment status says 65.4%. 5,183 unpaid invoices carry a payment date.",
+        "conditions": [
+          "True on-time settlement needs bank receipts (DEP-01); today's figure is status-based"
+        ]
+      },
+      {
+        "n": 4,
+        "decision": "Re-anchor merchant activation to carrier proof of delivery",
+        "recommendation": "APPROVE WITH CONDITIONS",
+        "evidence": "Kits spend 3.5 days in transit on average (11.7% of the 30-day SLA) before delivery; 586 kits are flagged in transit.",
+        "conditions": [
+          "Needs the approved SLA definition (DEP-14)",
+          "POD events are seeded from ERP; live 3PL events are DEP-05",
+          "Activation feed not loaded (0 events)"
+        ]
+      },
+      {
+        "n": 5,
+        "decision": "Develop cost-sensitive fraud decisioning inside the bank perimeter",
+        "recommendation": "APPROVE DEVELOPMENT, NOT DEPLOYMENT",
+        "evidence": "Reason-coded model on a time-ordered split: gross benefit $64,094 on the test window after $2,556 of review cost.",
+        "conditions": [
+          "The extract is separable by one feature (AUC 1.000), so real performance is unknown",
+          "Benefit is gross of recovery: recoveries not loaded (DEP-02)",
+          "0 of 3 models approved by MRM"
+        ]
+      },
+      {
+        "n": 6,
+        "decision": "Replace flat ATM cash buffers with a validated quantile forecast and constrained CIT planning",
+        "recommendation": "APPROVE WITH CONDITIONS",
+        "evidence": "Backtest on the last 28 days: excess cash 30.7% -> 10.4%, capital cost per ATM-day $3.62 -> $0.95. Plan for 120 ATMs: 613.8 km, $2,183 truck cost, no constraint violations.",
+        "conditions": [
+          "Stockouts rise from 4.0% to 12.2% (the 85th-percentile target tolerates 15%): the business must choose this trade-off (DEP-15)",
+          "120 of 1,200 ATMs; no balance history (DEP-04, DEP-08)",
+          "Routing is per cluster, not a full vehicle-routing solution; no service windows or vault limits (DEP-09)"
+        ]
+      },
+      {
+        "n": 7,
+        "decision": "Assign owners and deadlines for all missing data dependencies",
+        "recommendation": "ACTION REQUIRED",
+        "evidence": "19 dependencies are registered, all with an owner and a proposed needed-by day. 19 still have no delivery date.",
+        "conditions": [
+          "Dates must come from the owners; the system will not fill them in"
+        ]
+      },
+      {
+        "n": 8,
+        "decision": "Fund a 90-day controlled pilot with MRM, Security and business sign-off gates",
+        "recommendation": "APPROVE, GATED",
+        "evidence": "Pilot gate today: NOT READY with 4 blocker(s) and 8 signature(s) outstanding.",
+        "conditions": [
+          "Start with the SCF verify-then-fund slice; keep the predictive model out of the funding path until MRM approves it",
+          "Gate is mechanical: see the blockers list"
+        ]
+      }
+    ],
+    "dependency_summary": {
+      "total": 19,
+      "undated": 19,
+      "awaiting_feed": 4,
+      "closed_or_delivered": 0
+    }
+  },
+  "dq": [
+    [
+      "invoice_number_unique",
+      "ar_invoices",
+      false,
+      "225 repeated invoice_numbers",
+      "0",
+      "CRITICAL"
+    ],
+    [
+      "payment_date_is_not_cash_date",
+      "ar_invoices",
+      false,
+      "5183 unpaid rows carry a payment_date",
+      "0 (else payment_date unusable as paid test)",
+      "HIGH"
+    ],
+    [
+      "erp_item_grain",
+      "erp_orders",
+      true,
+      "15000 rows / 15000 items / 7569 orders",
+      "items == rows",
+      "CRITICAL"
+    ],
+    [
+      "erp_order_id_not_a_key",
+      "erp_orders",
+      true,
+      "7569 order ids for 15000 rows",
+      "order_id repeats (header grain)",
+      "INFO"
+    ],
+    [
+      "invoice_erp_join_one_to_one",
+      "ar_invoices x erp_orders",
+      true,
+      "15000 joined rows vs 15000 invoices",
+      "equal (no fan-out, no orphans)",
+      "CRITICAL"
+    ],
+    [
+      "browser_null_structural",
+      "card_events",
+      true,
+      "online-null=0, offline-nonnull=0",
+      "null iff not Online -> never drop these rows",
+      "HIGH"
+    ],
+    [
+      "atm_panel_complete",
+      "atm_logs",
+      true,
+      "120 ATMs, 21600 rows",
+      "ATMs x 180 days",
+      "MEDIUM"
+    ],
+    [
+      "atm_sample_coverage",
+      "atm_logs",
+      false,
+      "120 of 1,200 ATMs",
+      "full network",
+      "MEDIUM"
+    ],
+    [
+      "no_pii_landed",
+      "erp_orders",
+      true,
+      "0 PII-like columns",
+      "0",
+      "CRITICAL"
+    ],
+    [
+      "gate_no_duplicate_eligible",
+      "funding_decision",
+      true,
+      "0 duplicate fingerprints both ELIGIBLE",
+      "0",
+      "CRITICAL"
+    ]
+  ]
+}

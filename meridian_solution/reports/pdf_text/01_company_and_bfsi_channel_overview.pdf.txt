@@ -1,0 +1,61 @@
+Apex Meridian Financial Group — Confidential | AMF-FDE-2026-01 v1.0
+Apex Meridian Financial Group — BFSI Supply Chain Overview
+Briefing Pack for the Project Meridian Forward Deployed Engineering Engagement
+Document No. AMF-FDE-2026-01 Version 1.0
+Owner Meera Krishnan, Head, Commercial & Risk ExcellenceEffective / Dated 20 Oct 2026
+Classification Confidential, internal use Distribution Project Meridian FDE Team, CFO Office, MRM
+1. Purpose & Mandate
+The Office of the CFO has mandated Project Meridian to diagnose and resolve four deteriorating P&L; metrics across
+our Corporate Supply Chain Finance (SCF), Merchant Acquiring, and Retail ATM Cash-in-Transit (CIT) operations: (1)
+SCF Net Interest Margin compression of 35 bps, (2) $4.8M in principal write-offs on visually verified invoices, (3) 1.4%
+organic Merchant Services revenue contraction, and (4) 38% excess physical cash across our ATM network alongside
+weekend stockout penalties. CFO directive at Appendix A; Charter at Section 6.
+2. Enterprise Snapshot & Portfolio Scope
+Metric / Dimension Enterprise Baseline
+Consolidated Assets $45.0 Billion (Subject to Federal Reserve SR 26-2, effective 17 Apr 2026)
+Active SCF Facilities & Suppliers 1,420 Corporate Anchors | 18,500 Tier-1/Tier-2 Suppliers
+Merchant Acquiring Base 145,000 Active SMB & Mid-Market Merchants | 1,200 Retail ATMs
+Daily Scoring Volume ~10,000,000 combined risk, invoice, payment, and cash-routing decisions/day
+Internal Cost of Capital 5.50% annualized yield on trapped vault & ATM currency
+2.1 In-Scope BFSI Supply Chain Lines: Corporate Receivables Factoring (SCF), Cross-Border & Domestic
+Logistics-Linked Trade Credit, SMB EMV/POS Hardware Onboarding, and Regional ATM Cash Replenishment (68 CIT
+route clusters of ~18 ATMs each).
+3. Operational & Financial Flow Model
+Financial Supply Chain: Supplier dispatches physical goods via contracted 3PL courier -> Supplier uploads invoice (EDI,
+Portal, or Email PDF) -> Apex Meridian advances 85% invoice face value at origination -> Obligor Buyer settles 100% at
+maturity (30–60 days) -> Bank nets spread minus dilution/disputes.
+Physical Banking Supply Chain: Merchant signs acquiring contract -> MID generated -> 3PL ships EMV/POS Terminal
+Kit -> 30-day activation clock starts at contract signature (not delivery). Concurrently, Regional Cash Vaults dispatch
+armored trucks every Friday using a flat 30-day rolling withdrawal average + 40% manual safety buffer.
+Hub Code Regional Hub 3PL / CIT Partner Corridor & Primary Risk Exposure
+HUB-N01 New York / Newark Vanguard Armored & Freight USCA Domestic | High ATM salary-week spikes
+HUB-L01 Panama City / Miami Isthmus Trade Logistics LATAM / Central America | Customs & POS kit delays
+HUB-E01 Madrid / Rotterdam EuroBridge Supply Chain Western & Southern Europe | Expedited SLA misses
+HUB-A01 Singapore / Manila Pacific Rim Cargo & CIT Southeast & South Asia | High SCF late-delivery disputes
+HUB-I01 Mumbai / Chennai Deccan Cash & Trade Ops South Asia | Double-pledged PDF & weekend ATM dry-outs
+4. Stakeholder Owners & Governance
+Function Owner Role & Mandate
+Finance (Sponsor) Vikram Sethi, CFO P&L recovery, working capital release, provision sign-off
+Technology Marcus Vance, CTO Proposes RFC-042: Zero-Shot Frontier LLM scoring agent
+Function Owner Role & Mandate
+Model Risk (MRM) Dr. Elena Rostova, VP MRM SR 26-2 compliance gatekeeper; holds veto over RFC-042
+Data Engineering David Chen, Lead DE Certifies warehouse extracts (`erp_supply_chain_orders`, etc.)
+SCF Underwriting Ananya Rao, Sr. Credit Analyst Daily invoice funding approvals & ERP shadow spreadsheets
+ATM Cash & CIT Ops Carlos Mendez, Head of CIT Armored truck dispatch & 40% safety-buffer overrides
+Merchant Onboarding Sarah Jenkins, Ops Lead EMV/POS terminal fulfillment & 30-day activation tracking
+5. Source Systems & Warehouse Extracts
+Extract File Source System Grain & Key Traps to Verify
+erp_supply_chain_orders.csv SAP TM / WMS 15,000 rows, 53 cols. Order Id repeats across multi-item baskets (Order Item Id is unique). Contains post-hoc Days for shipping (real).
+ar_b2b_invoices.csv Oracle AR / SCF 15,000 rows. payment_date has 0 nulls because ERP pre-populates scheduled due_date on unpaid rows! Contains 225 duplicate PDFs.
+card_payment_events.csv Core Switch / Fraud 20,000 rows. 2.05% fraud rate (98/2 split). browser is NULL on 41.7% of rows (valid In-Store/ATM transactions).
+atm_cash_logs.csv ATM Switch / CIT 21,600 rows (120 ATMs x 180 days). Exhibits strong day 1-5 & 26-31 salary spikes and weekend surges missed by flat 30d MA.
+6. Charter & Appendix A (CFO Directive)
+Charter Constraints: Read-only audit on warehouse extracts; zero PII egress outside bank VPC; all models scoring
+credit, fraud, or liquidity must satisfy Federal Reserve SR 26-2 conceptual soundness, deterministic SHAP reason codes,
+and pipeline drift controls.
+Appendix A — CFO Note (12 Oct 2026): "Our BI dashboard claims 92.1% of funded invoices settle on time, yet DSO
+stretched to 62 days and we wrote off $4.8M on crisp supplier PDFs. Meanwhile, Treasury is sitting on 38% idle ATM cash
+while weekend stockouts keep rising. The CTO wants to plug a single hosted LLM into our raw tables to score everything
+zero-shot. Before we spend millions on inference or get vetoed by MRM, I want the FDE team to prove what is actually
+broken in our data and operations and build a working pilot." — Vikram Sethi, CFO
+Fictional FDE training artifact created for Project Meridian. Cross-verify all claims against raw warehouse extracts.

@@ -1,0 +1,32 @@
+Apex Meridian Financial Group — Confidential | FIN-POL-2026-08 v3.1
+SCF Underwriting, Collateral Verification & SR 26-2 Governance
+Policy
+Binding Credit, Anti-Fraud, and Model Risk Rules for Supply Chain Operations
+Document No. FIN-POL-2026-08 Version 3.1
+Owner Dr. Elena Rostova, VP MRM & Vikram Sethi, CFOEffective / Dated 17 Apr 2026
+Classification Internal — Regulatory & Credit Control Distribution Credit, MRM, Technology, FDE Team
+1. Regulatory Scope — Federal Reserve SR 26-2
+Effective 17 April 2026, Federal Reserve SR 26-2 superseded SR 11-7 and SR 21-8 for banking organizations exceeding
+$30B in consolidated assets. Under Section 2.1 of this policy:
+ In-Scope Quantitative Models: Gradient-boosted trees (LightGBM/XGBoost), logistic regressions, and time-series
+forecasters used for credit origination, fraud blocking, or liquidity allocation are in-scope quantitative models requiring
+conceptual soundness validation, input-to-output pipeline ('domino effect') controls, and deterministic SHAP reason codes.
+ Generative & Agentic AI Boundary: Generative LLMs and autonomous agents are explicitly excluded from quantitative
+credit/fraud scoring. They may only perform upstream OCR/document parsing or draft human-in-the-loop (HITL) exception
+packets behind deterministic gates.
+ Data Residency & ECOA: Raw customer PII, PAN metadata, and B2B invoice ledgers must never leave the bank's
+VPC to external LLM endpoints. Every declined advance must emit reproducible adverse-action reason codes.
+2. SCF Origination & Collateral Verification Rules
+Rule ID Control Area Mandatory Requirement Current Audit Finding (Q3 2026)
+SCF-2.1 Invoice Uniqueness Every funded invoice must be hashed (SHA-256 over vendor_id, customer_id, invoice_number, amount) before wire release.NOT ENFORCED — Visual PDF checks missed double-pledged invoices.
+SCF-2.2 Physical Fulfillment Link Origination risk score must evaluate courier SLA tier, corridor congestion, and historical buyer dispute rates.BYPASSED — First/Second Class orders auto-marked low risk.
+SCF-2.3 Ledger Settlement Truth DSO and delinquency reporting must filter payment_status == 'Paid' rather than non-null payment_date.VIOLATED — ERP pre-fills scheduled due_date in payment_date.
+SCF-2.4 Merchant Activation Clock 30-day SMB activation SLA starts upon carrier Proof-of-Delivery (POD) of the EMV/POS Hardware Kit.VIOLATED — Clock starts at contract signature date.
+3. Fraud Thresholding & CIT Liquidity Standards
+3.1 Cost-Sensitive Fraud Decisioning: Given a ~2.05% base fraud rate in card/payment streams, models must never be
+evaluated on raw accuracy. Thresholds must maximize expected net recovery: Net Savings = Recovered Fraud Principal -
+(Alert Count x $18.00 Manual Review Cost).
+3.2 ATM Cash Replenishment Standard: Legacy flat 30-day moving averages with arbitrary +40% dispatcher buffers
+are prohibited post-pilot. Replenishment targets must model calendar salary windows (days 1–5 and 26–31) and weekend
+foot-traffic surges at an 85th-percentile service level.
+Fictional FDE training artifact created for Project Meridian. Cross-verify all claims against raw warehouse extracts.

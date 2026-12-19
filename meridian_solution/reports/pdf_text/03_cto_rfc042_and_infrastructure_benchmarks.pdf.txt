@@ -1,0 +1,27 @@
+Apex Meridian Financial Group — Confidential | ENG-RFC-042 v2026-Q4
+RFC-042: Unified Frontier LLM Copilot vs. Tabular ML Benchmarks
+Technical Architecture Proposal, MRM Pre-Deployment Veto, and FinOps Cost Matrix
+Document No. ENG-RFC-042 Version 2026-Q4
+Owner Marcus Vance, Chief Technology Officer Effective / Dated 05 Oct 2026
+Classification Confidential — Architecture Review Board Distribution CTO Office, MRM, FinOps, FDE Team
+1. CTO Proposal (RFC-042): 'One-Model Agentic Copilot'
+Thesis: Replace separate fraud, late-delivery, and ATM forecasting pipelines with a single external frontier LLM. Daily
+warehouse rows are serialized into JSON prompts with RAG SOP context and scored zero-shot for fraud_probability,
+late_delivery_probability, and atm_cash_replenishment_usd.
+MRM Formal Determination (Dr. Elena Rostova): VETOED. Zero-shot LLM token sampling violates SR 26-2
+quantitative validation, fails ECOA deterministic reason-code auditability, and breaches GLBA/PCI-DSS data residency by
+transmitting raw warehouse rows outside the VPC.
+2. FinOps & ML Platform Bake-Off Benchmark (10,000,000 Daily Events)
+Architecture Option Per-Call Latency Tabular Geometry & Scale Monthly Cost (10M/day) SR 26-2 & Privacy Status
+Frontier Hosted LLM (Zero-Shot JSON)200 – 2,000 ms Flattens columns to text; loses column permutation invariance$3,000 – $15,000 / mo (up to $40k/mo high-QPS)VETOED — Off-perimeter PII; stochastic outputs
+Tabular Foundation Model (TabPFN/TabFM)4.3 – 173.6 s / batch (B200 GPU)Strong on <50k row cold-start; re-encodes context rows every batchDedicated B200 GPU (~$5.98/hr) + batch overheadRequires passing labeled context rows per call
+Tuned LightGBM / XGBoost (In-VPC CPU)1 – 50 ms (0.3–0.5 s full fold)Native tree splits; scales to millions of historical rows$30 – $50 / mo on single CPU nodeAPPROVED — In-VPC, deterministic SHAP, SR 26-2 compliant
+3. FDE Target Architecture: 'Verify-Then-Fund' Compound AI
+Layer 1 (Data Contracts & Crypto Gate): Enforce Order Item Id grain, strip post-hoc shipping columns, filter
+payment_status == 'Paid', and block duplicate collateral via SHA-256 hash registry.
+Layer 2 (SR 26-2 Quantitative Core): Three in-VPC LightGBM/GBDT models (SCF Late-Delivery Scorer, Cost-Tuned
+Fraud Scorer, and Quantile ATM Forecaster + 18-ATM K-Means CIT Router) emitting exact SHAP reason codes.
+Layer 3 (Bounded Vision-LLM & HITL Copilot): Perimeter OCR/Vision-LLM extracts unstructured invoice PDF fields;
+deterministic rules route flagged exceptions with SHAP drivers to human underwriters, governed by a 25-case Golden
+Eval harness.
+Fictional FDE training artifact created for Project Meridian. Cross-verify all claims against raw warehouse extracts.

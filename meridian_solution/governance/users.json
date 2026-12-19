@@ -1,0 +1,16 @@
+{
+ "users": [
+  {
+   "user_id": "u-you",
+   "name": "Your Name",
+   "roles": [
+    "PROGRAMME_LEAD"
+   ],
+   "owns": [],
+   "token_sha256": "efa73d3977a38f2fdb2b0291d5e65e3befda4f8ed4d4f22884de82a040ed21ae",
+   "created_at": "2026-12-19T15:26:32.933441+00:00",
+   "expires_at": null,
+   "revoked": false
+  }
+ ]
+}

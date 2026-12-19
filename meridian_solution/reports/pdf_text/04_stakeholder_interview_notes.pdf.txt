@@ -1,0 +1,36 @@
+Apex Meridian Financial Group — Confidential | AMF-FDE-NOTE-01 vDraft v1.2
+Project Meridian: First-Round Stakeholder Interview Notes
+Verbatim Discovery Notes Across CFO, CTO, Blockers, and Frontline Operators (21–23 Oct 2026)
+Document No. AMF-FDE-NOTE-01 Version Draft v1.2
+Owner Priya Nair, Engagement Strategist (FDE Echo) Effective / Dated 23 Oct 2026
+Classification Confidential — FDE Team Only Distribution Project Meridian FDE Team
+1. Vikram Sethi, Chief Financial Officer (21 Oct, 30 mins)
+"Our SCF Net Interest Margin compressed 35 bps and DSO stretched past 62 days, yet the BI portal says 92.1% of funded
+invoices settled on schedule. Meanwhile, we wrote off $4.8M on crisp supplier PDFs, Merchant Acquiring dropped 1.4%,
+and Treasury is holding 38% excess ATM cash at a 5.5% cost of capital while weekend stockouts jump 11%. Give me a
+working fix in 90 days, not a slide deck."
+2. Marcus Vance, Chief Technology Officer (21 Oct, 40 mins)
+"Feature engineering takes months per table. Our vendor pitched an agentic LLM platform: serialize warehouse rows into
+JSON prompts, score fraud, delivery delays, and ATM cash zero-shot, and pipe outputs straight into our loan and dispatch
+APIs. One model, zero training pipelines."
+3. Ananya Rao, Senior SCF Credit Analyst — End User 1 (22 Oct, 45 mins)
+"Before I touch the lending portal, I export the ERP receivables table into Excel. Look at payment_date—it has zero nulls
+because the ERP writes the scheduled due date into payment_date at creation and only overwrites it if cash clears! BI
+counted COUNT(payment_date) as settled cash. Also, suppliers using First Class or Second Class shipping get
+auto-marked low-risk, then miss their tight SLA windows—triggering buyer disputes—and last month we found two lenders
+funded the exact same authentic supplier PDF."
+4. Carlos Mendez, Head of Retail Cash & CIT — End User 2 (22 Oct, 35 mins)
+"Our legacy script uses a flat 30-day moving average. It is blind to salary-week surges (days 1–5 and 26–31) and weekend
+transit-hub spikes. Because Sunday stockouts trigger retail SLA penalties, dispatchers manually pad +40% safety cash
+onto every 18-ATM route cluster. Trucks haul unspent cash back on Mondays at $290/day/truck + $0.40/mile."
+5. Sarah Jenkins, Merchant Onboarding Lead — End User 3 (23 Oct, 30 mins)
+"Our system starts the 30-day merchant activation clock on the contract signature date, not when the EMV/POS Hardware
+Kit arrives. Kits sit in LATAM and Pacific Asia customs/transit delays for days; by delivery, the merchant already signed
+with a local FinTech and we lose the MDR stream."
+6. Blockers: Dr. Elena Rostova (VP MRM) & David Chen (Lead Data Engineer)
+VP MRM: "Under SR 26-2 (effective 17 Apr 2026), generative LLMs are outside quantitative model scope and fail ECOA
+adverse-action reconstructability and VPC data residency. I will veto RFC-042."
+Lead Data Engineer: "All four warehouse tables passed automated checks—Order Id is indexed, payment_date is 100%
+populated, our fraud prototype hits 98.0% accuracy, and you should drop the 41,700 rows with NULL browser as corrupted
+telemetry."
+Fictional FDE training artifact created for Project Meridian. Cross-verify all claims against raw warehouse extracts.
