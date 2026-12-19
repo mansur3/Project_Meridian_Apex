@@ -218,13 +218,17 @@ dependencies = [
     { name = "lightgbm" },
     { name = "numpy" },
     { name = "pandas" },
-    { name = "pgserver" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pypdf" },
-    { name = "pytest" },
     { name = "scikit-learn" },
     { name = "shap" },
     { name = "uvicorn", extra = ["standard"] },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pgserver" },
+    { name = "pytest" },
 ]
 
 [package.metadata]
@@ -235,13 +239,17 @@ requires-dist = [
     { name = "lightgbm", specifier = ">=4.7.0" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pandas", specifier = ">=3.1.2" },
-    { name = "pgserver", specifier = ">=0.1.4" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "pypdf", specifier = ">=7.4.0" },
-    { name = "pytest", specifier = ">=9.2.0" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
     { name = "shap", specifier = ">=0.54.1" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.57.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pgserver", specifier = ">=0.1.4" },
+    { name = "pytest", specifier = ">=9.2.0" },
 ]
 
 [[package]]

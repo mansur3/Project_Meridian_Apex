@@ -62,6 +62,13 @@ def users_path():
 _cache = {"key": None, "users": []}
 
 def load_users():
+    env = os.environ.get("MERIDIAN_USERS_JSON")
+    if env:                                       # hosted: read-only, set in the deployment's environment (token hashes only, never tokens)
+        if _cache["key"] != ("env", env):
+            try: users = json.loads(env).get("users", [])
+            except (ValueError, AttributeError): users = []      # malformed: nobody can sign in, which is the safe failure
+            _cache.update(key=("env", env), users=users)
+        return _cache["users"]
     p = users_path()
     try:
         key = (str(p), p.stat().st_mtime_ns)

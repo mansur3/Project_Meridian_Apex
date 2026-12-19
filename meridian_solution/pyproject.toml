@@ -9,14 +9,22 @@ dependencies = [
     "lightgbm>=4.7.0",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
-    "pgserver>=0.1.4",
     "psycopg[binary]>=3.3.10",
     "pypdf>=7.4.0",
-    "pytest>=9.2.0",
     "scikit-learn>=1.10.0",
     "shap>=0.54.1",
     "uvicorn[standard]>=0.57.0",
 ]
+
+[dependency-groups]
+# not needed on a hosted deployment; `uv run` and `uv sync` install this group by default
+dev = [
+    "pgserver>=0.1.4",
+    "pytest>=9.2.0",
+]
+
+[tool.vercel]
+entrypoint = "app:app"
 
 [build-system]
 requires = ["hatchling"]

@@ -9,7 +9,7 @@
 """
 import hashlib, json, shutil, datetime as dt
 from pathlib import Path
-from . import audit
+from . import audit, db
 from .db import ROOT
 
 LEDGER = ROOT / "governance" / "mrm_signoffs.jsonl"
@@ -43,6 +43,7 @@ def _ledger_read(ledger):
     return [json.loads(l) for l in Path(ledger).read_text(encoding="utf-8").splitlines() if l.strip()] if Path(ledger).exists() else []
 
 def _ledger_append(ledger, entry):
+    if not db.files_writable(): return          # hosted: the database is durable and the code directory is read-only
     Path(ledger).parent.mkdir(parents=True, exist_ok=True)
     with open(ledger, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, default=str) + "\n")
@@ -148,6 +149,8 @@ def decide(conn, model_id, to_status, actor, role, note, ledger=LEDGER):
 
 def rollback(conn, model_id, actor, role, note, to_sha=None, models_dir=MODELS, ledger=LEDGER, archive=ARCHIVE):
     """Restore a previously APPROVED artefact from the archive. Never restores an artefact that was not signed."""
+    if not db.files_writable():
+        raise GovernanceError("NOT_AVAILABLE_HOSTED", "Rollback restores model files on the server, and this deployment's files are read-only. Roll back by redeploying the approved artefact.", 409)
     if role != "MRM":
         raise GovernanceError("ROLE_NOT_PERMITTED", "Rollback is an MRM decision", 403)
     if len((note or "").strip()) < 20:

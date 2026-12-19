@@ -11,10 +11,29 @@ from .fingerprint import invoice_fingerprint
 S = {}
 LOCK = threading.Lock()
 
+def _open_conn():
+    c = db.connect(S["srv"]); c.autocommit = True
+    return c
+
+def _ensure_conn():
+    """A hosted database drops idle connections (Neon scales to zero when unused) and a serverless instance can sit idle between requests.
+    A connection unused for 30 seconds is checked, and replaced if it is gone."""
+    if time.monotonic() - S.get("used", 0) < 30 and not S["conn"].closed and not S["conn"].broken:
+        S["used"] = time.monotonic(); return
+    with LOCK:
+        try:
+            if S["conn"].closed or S["conn"].broken: raise psycopg.OperationalError("connection is closed")
+            S["conn"].execute("SELECT 1")
+        except psycopg.Error:
+            try: S["conn"].close()
+            except Exception: pass
+            S["conn"] = _open_conn()
+        S["used"] = time.monotonic()
+
 @asynccontextmanager
 async def lifespan(app):
     S["srv"] = db.server()
-    S["conn"] = db.connect(S["srv"]); S["conn"].autocommit = True
+    S["conn"] = _open_conn(); S["used"] = time.monotonic()
     S["fraud"] = joblib.load(fraud.BUNDLE); S["scf"] = joblib.load(scf_late.BUNDLE)
     # warm the SHAP explainers so the first real request is not a cold start
     fraud.score_one(S["fraud"], dict(amount=500, avg_30d=100, declines=0, chargebacks=0, hour=12, dow=2, merchant_category=S["fraud"]["cats"]["merchant_category"][0], channel="Online", browser="Chrome"))
@@ -31,7 +50,10 @@ TRUSTED_PROXIES = set((os.environ.get("MERIDIAN_TRUSTED_PROXIES") or "127.0.0.1,
 def _client_key(request: Request):
     host = request.client.host if request.client else "unknown"
     xff = request.headers.get("x-forwarded-for")
-    return xff.split(",")[0].strip() if xff and host in TRUSTED_PROXIES else host     # the dashboard proxy is the only caller we believe about X-Forwarded-For
+    # On Vercel the platform sets x-forwarded-for to the real client address (it overwrites anything the client sent), and the connecting
+    # host is a platform address that is not fixed, so the header is believed there. Elsewhere only a configured proxy is believed.
+    trusted = host in TRUSTED_PROXIES or bool(os.environ.get("VERCEL"))
+    return xff.split(",")[0].strip() if xff and trusted else host     # the dashboard proxy is the only caller we believe about X-Forwarded-For
 
 def _audit_auth(request, step, outcome, detail=None):
     try:
@@ -45,6 +67,7 @@ def _deny(status, code, message, headers=None):
 
 def guard(request: Request):
     """Runs before every route. Authenticates the caller, then authorises the route. Fails closed."""
+    _ensure_conn()
     route = request.scope.get("route"); path = getattr(route, "path", request.url.path)
     if request.method == "OPTIONS" or (request.method, path) in auth.PUBLIC:
         return

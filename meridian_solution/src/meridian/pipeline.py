@@ -18,6 +18,7 @@ def seed_hitl(conn):
       FROM ctrl.scf_late_score s JOIN raw.ar_invoices i USING(invoice_row_id) WHERE s.tier='HIGH' ORDER BY i.total_amount DESC LIMIT 15""")
 
 def main():
+    db.refuse_unconfirmed_reset("rebuild the database")
     srv = db.server()
     with db.connect(srv) as conn:
         for f in ("000_reset.sql", "001_schema.sql", "002_extensions.sql"):

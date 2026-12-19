@@ -9,7 +9,7 @@ Principles
 Owner decisions persist in governance/roadmap_ledger.jsonl because the pipeline rebuilds the database."""
 import json, datetime as dt
 from pathlib import Path
-from . import audit, feeds
+from . import audit, db, feeds
 from .db import ROOT
 from .mrm import GovernanceError
 
@@ -42,6 +42,7 @@ def _read(ledger):
     return [json.loads(l) for l in Path(ledger).read_text(encoding="utf-8").splitlines() if l.strip()] if Path(ledger).exists() else []
 
 def _append(ledger, e):
+    if not db.files_writable(): return          # hosted: the database is durable and the code directory is read-only
     Path(ledger).parent.mkdir(parents=True, exist_ok=True)
     with open(ledger, "a", encoding="utf-8") as f:
         f.write(json.dumps(e, default=str) + "\n")

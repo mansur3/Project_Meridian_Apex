@@ -1,0 +1,15 @@
+{
+  "services": {
+    "web": {
+      "root": "meridian_solution/dashboard"
+    },
+    "api": {
+      "root": "meridian_solution",
+      "entrypoint": "app:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

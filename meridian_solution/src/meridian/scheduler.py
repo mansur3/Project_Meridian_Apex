@@ -13,8 +13,10 @@ from . import alerts, audit, incidents, monitor
 
 def _interval():
     import os
-    try: return max(0, int(os.environ.get("MERIDIAN_MONITOR_INTERVAL_S", "900")))
-    except ValueError: return 900
+    # a serverless function cannot hold a background loop, so on Vercel the scheduler is off unless explicitly set
+    default = "0" if os.environ.get("VERCEL") else "900"
+    try: return max(0, int(os.environ.get("MERIDIAN_MONITOR_INTERVAL_S", default)))
+    except ValueError: return int(default)
 
 def _sync_monitor_alerts(conn, run_id):
     raised = cleared = 0

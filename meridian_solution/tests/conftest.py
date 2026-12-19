@@ -3,6 +3,7 @@ from meridian import assumptions, db, load, fraud, scf_late, atm, cit, merchant,
 
 @pytest.fixture(scope="session")
 def conn():
+    assert not db.hosted(), "the tests reset and reload the database: unset MERIDIAN_DATABASE_URL / DATABASE_URL first"
     srv = db.server()
     c = db.connect(srv)
     for f in ("000_reset.sql", "001_schema.sql", "002_extensions.sql"):
