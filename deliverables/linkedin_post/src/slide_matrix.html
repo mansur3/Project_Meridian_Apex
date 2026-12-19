@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05070f;font-family:'Segoe UI',Arial,sans-serif;color:#e8ecf8}
+#poster{width:1080px;height:1350px;position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% -5%,#1b2a6b55,transparent),radial-gradient(900px 500px at 0% 40%,#0e3a4a55,transparent),#080c1c;padding:34px 48px 28px}
+.pill{display:inline-block;font-size:15px;letter-spacing:2.2px;font-weight:700;color:#7dd3fc;border:1px solid #1f4a66;background:#0c2233;border-radius:99px;padding:7px 16px}
+h1{font-size:62px;line-height:1.0;font-weight:900;letter-spacing:-1px;margin:14px 0 10px;background:linear-gradient(90deg,#fff 0%,#ffe08a 55%,#ff9a76);-webkit-background-clip:text;color:transparent}
+.sub{font-size:21px;line-height:1.33;color:#b9c3e6;max-width:960px}
+.sub b{color:#fff}
+h2{font-size:14px;letter-spacing:2.4px;font-weight:800;color:#8fa0d6;margin:20px 0 10px;display:flex;align-items:center;gap:10px}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#2a3563,transparent)}
+.row{display:flex;gap:12px}
+.card{flex:1;background:#10172f;border:1px solid #222c55;border-radius:16px;padding:12px 15px}
+.card h3{font-size:19px;line-height:1.15;margin-bottom:6px}
+.card p{font-size:14.5px;line-height:1.32;color:#aeb9df}
+.card .n{font-size:34px;font-weight:900;line-height:1}
+.red{border-color:#5a2230;background:#1b0f1a}.red h3{color:#ff8a8a}
+.grn{border-color:#1d5a44;background:#0c1d1c}.grn h3{color:#5eead4}
+.blue{border-color:#27498f;background:#0e1a3a}.blue h3{color:#7fb0ff}
+.vio{border-color:#5a3a9f;background:#171335}.vio h3{color:#c4a8ff}
+.ppl{border-color:#1d5a44;background:#0c1f1c}.ppl h3{color:#5eead4}
+.step{position:relative}
+.step .no{position:absolute;top:-11px;left:14px;background:#080c1c;border:1px solid currentColor;border-radius:99px;font-size:12px;font-weight:800;padding:1px 9px}
+.blue .no{color:#7fb0ff}.vio .no{color:#c4a8ff}.ppl .no{color:#5eead4}
+.arrow{display:flex;align-items:center;color:#52608f;font-size:24px;font-weight:900}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:#aeb9df}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.banner{margin-top:12px;background:linear-gradient(90deg,#3a0f1a,#161024);border:1px solid #7a2a3d;border-radius:14px;padding:12px 16px;font-size:17px;color:#ffd1d1}
+.banner b{color:#fff}
+ul{list-style:none}li{font-size:15.5px;line-height:1.3;margin:4px 0;color:#c4cdee;padding-left:22px;position:relative}
+li:before{content:"";position:absolute;left:2px;top:8px;width:9px;height:9px;border-radius:2px;background:currentColor;opacity:.9}
+.red li:before{background:#ff6b6b}.grn li:before{background:#34d399}
+.verdict{display:inline-block;font-size:13px;font-weight:900;letter-spacing:1.5px;border-radius:6px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+.v-no{background:#ff5d5d;color:#2b0710}.v-ok{background:#34d399;color:#05261c}
+.stack{display:flex;flex-wrap:wrap;gap:9px}
+.grp{flex:1;min-width:0}.grp .gt{font-size:12px;letter-spacing:1.8px;font-weight:800;color:#7e8cc0;margin-bottom:7px}
+.tech{display:inline-flex;align-items:center;gap:8px;background:#10172f;border:1px solid #222c55;border-radius:10px;padding:5px 10px;margin:0 6px 6px 0}.stackgrid{display:flex;gap:26px}.stackgrid>div{flex:1}
+.tech b{font-size:14px;color:#fff}.tech i{font-size:12px;color:#8e9bd0;font-style:normal}
+.lg{width:20px;height:20px;flex:none}
+.mono{display:inline-flex;width:22px;height:22px;border:1.5px solid;border-radius:6px;align-items:center;justify-content:center;font-size:10px;font-weight:900}
+.stat{flex:1;background:#10172f;border:1px solid #222c55;border-radius:16px;padding:12px 14px}
+.stat .n{font-size:35px;font-weight:900;line-height:1}.stat .l{font-size:14px;color:#aeb9df;margin-top:6px;line-height:1.3}
+.foot{margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.foot .tag{font-size:21px;font-weight:800;line-height:1.25;color:#fff;max-width:700px}.foot .tag span{color:#ffd166}
+.foot .meta{font-size:13px;color:#7e8cc0;text-align:right;line-height:1.5}
+.note{font-size:12.5px;color:#7e8cc0;margin-top:8px;line-height:1.4}
+
+#sheet{width:1760px;padding:26px 30px;background:#080c1c;position:relative}
+.matrix{display:grid;grid-template-columns:150px repeat(4,1fr);gap:10px}
+.mh{font-size:15px;font-weight:900;letter-spacing:1.6px;border-radius:10px;padding:9px 12px;text-align:center}
+.mh.b{background:#0e1a3a;color:#7fb0ff;border:1px solid #27498f}.mh.v{background:#171335;color:#c4a8ff;border:1px solid #5a3a9f}.mh.g{background:#0c1f1c;color:#5eead4;border:1px solid #1d5a44}
+.dom{display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;border-radius:12px;background:#10172f;border:1px solid #222c55;color:#ffd166;text-align:center;padding:6px}
+.cell{background:#10172f;border:1px solid #222c55;border-radius:12px;padding:11px 13px;font-size:16px;line-height:1.32;color:#c4cdee}
+.cell b{color:#fff}.cell.none{background:#0d1426;border-style:dashed;color:#7e8cc0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
+.cell.hum{border-color:#1d5a44;background:#0c1d1c}
+.band{margin-top:12px;border-radius:12px;padding:11px 16px;font-size:16.5px;background:#10172f;border:1px solid #2a3563;color:#c4cdee;text-align:center}.band b{color:#ffd166}
+.ttl{font-size:15px;letter-spacing:2.2px;font-weight:800;color:#8fa0d6;margin-bottom:10px}
+</style><div id="sheet"><div class="ttl">ONE PATTERN, FOUR DOMAINS: WHERE EACH PIECE OF THE WORKFLOW DOES ITS JOB</div><div class="matrix"><div></div><div class="mh b">1 &middot; DATA CONTRACT</div><div class="mh b">2 &middot; DETERMINISTIC CONTROL</div><div class="mh v">3 &middot; MODEL (IN-VPC)</div><div class="mh g">4 &middot; HUMAN / ACTION</div><div class="dom">Supply-chain finance</div><div class="cell ">Order-item grain. Payment status fixed. Post-hoc shipping columns removed.</div><div class="cell "><b>SHA-256 collateral gate</b> blocks re-used invoices (223). Sandbox registry check.</div><div class="cell "><b>LightGBM</b> late-delivery scorer, <b>SHAP</b> reasons. ROC-AUC 0.75.</div><div class="cell hum">Underwriter queue. Adverse-action codes <b>AA-01 / AA-02</b> on every block.</div><div class="dom">Fraud</div><div class="cell ">Leakage columns excluded. Point-in-time features. Missing browser is channel-dependent.</div><div class="cell "><b>Cost-based threshold</b> ($18 per review). Rules-only fallback that can ALLOW or REVIEW, never BLOCK.</div><div class="cell "><b>LightGBM</b> + <b>SHAP</b>. 7.4 ms p50, 12.8 ms p99.</div><div class="cell hum">Fraud-analyst case queue. Outcomes become labels.</div><div class="dom">Merchant onboarding</div><div class="cell ">ERP POS-kit orders. Event contract for carrier, customs, POD, first transaction.</div><div class="cell "><b>State machine:</b> contract, dispatch, customs, <b>POD starts the SLA</b>, first transaction activates.</div><div class="cell none"><div>NO MODEL NEEDED:<br>rules are the right tool</div></div><div class="cell hum">Alerts: kit in transit 5+ days, SLA breach. Ops cancels or escalates.</div><div class="dom">ATM cash &amp; routes</div><div class="cell ">Daily withdrawals per ATM. Balance-feed contract. Calendar rules verified against the data.</div><div class="cell "><b>Cash policy engine:</b> need = forecast + safety stock &minus; cash held. URGENT only from a <b>measured</b> balance.</div><div class="cell "><b>Quantile LightGBM</b> (q85 / q95) with a conformal shift. <b>k-means + 2-opt</b> routing, 18 stops max.</div><div class="cell hum">Planner dispatches. A person can switch to the legacy policy; the plan rebuilds.</div></div><div class="band"><b>Across all four:</b> MRM sign-off bound to the model hash &middot; drift monitoring &middot; incident, then a human-activated fallback &middot; append-only audit trail &middot; token auth and roles &middot; alerts to a webhook</div></div>

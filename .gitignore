@@ -1,2 +1,6 @@
 .vercel
 .env*
+login-token
+*.token
+__pycache__/
+*.pyc
